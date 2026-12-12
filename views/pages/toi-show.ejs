@@ -12,6 +12,9 @@
     <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
   </dl>
   <a href="/tois/<%= toi._id %>/edit" class="btn">Edit toi</a>
+  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi? This cannot be undone.');">
+    <button type="submit" class="btn btn-danger">Delete toi</button>
+  </form>
 </section>
 
 <%- include("../partials/footer") %>

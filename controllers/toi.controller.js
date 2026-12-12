@@ -101,6 +101,18 @@ class ToiController {
       });
     }
   }
+
+  async delete(req, res, next) {
+    try {
+      const toi = await Toi.findByIdAndDelete(req.params.id);
+      if (!toi) {
+        return next();
+      }
+      res.redirect("/tois");
+    } catch (error) {
+      next(error);
+    }
+  }
 }
 
 export default new ToiController();

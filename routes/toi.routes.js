@@ -9,5 +9,6 @@ router.post("/", toiController.create);
 router.get("/:id", toiController.getById);
 router.get("/:id/edit", toiController.editForm);
 router.put("/:id", toiController.update);
+router.delete("/:id", toiController.delete);
 
 export default router;

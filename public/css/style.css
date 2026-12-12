@@ -61,3 +61,12 @@ body {
   color: inherit;
   border-top: 1px solid #d9cdb6;
 }
+
+.pagination {
+  display: flex;
+  gap: 10px;
+}
+
+.pagination .active {
+  font-weight: bold;
+}

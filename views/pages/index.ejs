@@ -1,6 +1,6 @@
 <%- include("../partials/header") %>
 
-<h1>Your tois</h1>
+<h1>Your tois <small><%= total %></small></h1>
 
 <form action="/tois" method="GET" class="filters">
   <input type="text" name="q" value="<%= q %>" placeholder="Search by title or hall">
@@ -34,6 +34,15 @@
       <p><%= formatDate(toi.date) %> · <%= toi.hall %> · <%= formatMoney(toi.budget) %></p>
     </a>
   <% }) %>
+
+  <% if (totalPages > 1) { %>
+    <nav class="pagination" aria-label="Pages">
+      <% for (let p = 1; p <= totalPages; p++) { %>
+        <%# The link keeps the search, filter and sort of the current page. %>
+        <a href="/tois?q=<%= encodeURIComponent(q) %>&type=<%= encodeURIComponent(type) %>&sort=<%= encodeURIComponent(sort) %>&page=<%= p %>" class="<%= p === page ? "active" : "" %>"><%= p %></a>
+      <% } %>
+    </nav>
+  <% } %>
 <% } %>
 
 <%- include("../partials/footer") %>

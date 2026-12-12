@@ -2,6 +2,8 @@ import { Toi, TOI_TYPES } from "../models/Toi.js";
 import { getFormErrors } from "../helpers/formErrors.js";
 import { toInputDate } from "../helpers/format.js";
 
+const PAGE_SIZE = 6;
+
 class ToiController {
   async getAll(req, res, next) {
     try {
@@ -34,11 +36,32 @@ class ToiController {
         sortRule = { budget: -1 };
       }
 
-      const tois = await Toi.find(filter).sort(sortRule);
+      const total = await Toi.countDocuments(filter);
+      const totalPages = Math.ceil(total / PAGE_SIZE);
+
+      // Wrong page numbers (?page=-1, ?page=abc, ?page=99) become the first or the last page.
+      let page = parseInt(req.query.page) || 1;
+      if (page > totalPages) {
+        page = totalPages;
+      }
+      if (page < 1) {
+        page = 1;
+      }
+
+      // skip() jumps over the tois of the previous pages, limit() takes one page.
+      // _id is the second sort key: tois with the same date or budget keep their order between pages.
+      sortRule._id = 1;
+      const tois = await Toi.find(filter)
+        .sort(sortRule)
+        .skip((page - 1) * PAGE_SIZE)
+        .limit(PAGE_SIZE);
 
       res.render("pages/index", {
         title: "All tois",
         tois: tois,
+        total: total,
+        page: page,
+        totalPages: totalPages,
         q: q,
         type: type,
         sort: sort,

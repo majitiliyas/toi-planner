@@ -1,0 +1,27 @@
+/* Simple base styles. The final design is added after all pages work. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #16181a;
+  background: #f6f0e4;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  color: #f6f0e4;
+  background: #0b2a30;
+}
+
+.site-header a {
+  color: inherit;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}

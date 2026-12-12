@@ -1,0 +1,15 @@
+<%- include("../partials/header") %>
+
+<section class="error-page">
+  <p class="error-code"><%= status %></p>
+  <% if (status === 404) { %>
+    <h1>This page got lost on the way to the toi</h1>
+    <p>The page or record does not exist. Maybe the toi was deleted, or the link has a typo.</p>
+  <% } else { %>
+    <h1>The kazan boiled over</h1>
+    <p>Something went wrong on our side. Please try again in a minute.</p>
+  <% } %>
+  <a href="/tois" class="btn">Back to all tois</a>
+</section>
+
+<%- include("../partials/footer") %>

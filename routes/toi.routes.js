@@ -7,5 +7,7 @@ const router = Router();
 router.get("/new", toiController.newForm);
 router.post("/", toiController.create);
 router.get("/:id", toiController.getById);
+router.get("/:id/edit", toiController.editForm);
+router.put("/:id", toiController.update);
 
 export default router;

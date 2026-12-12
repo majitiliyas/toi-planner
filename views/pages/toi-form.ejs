@@ -4,7 +4,7 @@
 
 <%- include("../partials/errors") %>
 
-<form action="/tois" method="POST" class="form">
+<form action="<%= toiId ? "/tois/" + toiId + "?_method=PUT" : "/tois" %>" method="POST" class="form">
   <label class="field">Title
     <input type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding" class="<%= errors.title ? "bad" : "" %>">
   </label>
@@ -32,8 +32,8 @@
     <input type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi" class="<%= errors.host ? "bad" : "" %>">
   </label>
 
-  <button type="submit" class="btn">Create toi</button>
-  <a href="/tois">Cancel</a>
+  <button type="submit" class="btn"><%= toiId ? "Save changes" : "Create toi" %></button>
+  <a href="<%= toiId ? "/tois/" + toiId : "/tois" %>">Cancel</a>
 </form>
 
 <%- include("../partials/footer") %>

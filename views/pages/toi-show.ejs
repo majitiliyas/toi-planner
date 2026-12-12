@@ -11,6 +11,7 @@
     <dt>Host</dt><dd><%= toi.host %></dd>
     <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
   </dl>
+  <a href="/tois/<%= toi._id %>/edit" class="btn">Edit toi</a>
 </section>
 
 <%- include("../partials/footer") %>

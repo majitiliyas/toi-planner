@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import methodOverride from "method-override";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { connectDatabase } from "./config/db.js";
@@ -23,6 +24,9 @@ app.locals.formatMoney = formatMoney;
 
 app.use(express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
+// HTML forms can send only GET and POST. "?_method=PUT" in the form action
+// turns the POST into PUT, so we can use router.put (the same for DELETE).
+app.use(methodOverride("_method"));
 
 app.get("/", (req, res) => {
   res.redirect("/tois");

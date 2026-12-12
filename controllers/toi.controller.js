@@ -1,5 +1,6 @@
 import { Toi, TOI_TYPES } from "../models/Toi.js";
 import { getFormErrors } from "../helpers/formErrors.js";
+import { toInputDate } from "../helpers/format.js";
 
 class ToiController {
   newForm(req, res) {
@@ -45,6 +46,59 @@ class ToiController {
       res.render("pages/toi-show", { title: toi.title, toi: toi });
     } catch (error) {
       next(error);
+    }
+  }
+
+  async editForm(req, res, next) {
+    try {
+      const toi = await Toi.findById(req.params.id);
+      if (!toi) {
+        return next();
+      }
+      res.render("pages/toi-form", {
+        title: "Edit toi",
+        form: {
+          title: toi.title,
+          type: toi.type,
+          date: toInputDate(toi.date),
+          hall: toi.hall,
+          host: toi.host,
+          budget: toi.budget,
+        },
+        errors: {},
+        types: TOI_TYPES,
+        toiId: toi._id,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async update(req, res, next) {
+    try {
+      const { title, type, date, hall, host, budget } = req.body;
+      // runValidators: without it findByIdAndUpdate skips the schema rules (min, enum, ...).
+      const toi = await Toi.findByIdAndUpdate(
+        req.params.id,
+        { title, type, date, hall, host, budget },
+        { runValidators: true, returnDocument: "after" }
+      );
+      if (!toi) {
+        return next();
+      }
+      res.redirect(`/tois/${toi._id}`);
+    } catch (error) {
+      const errors = getFormErrors(error);
+      if (!errors) {
+        return next(error);
+      }
+      res.status(400).render("pages/toi-form", {
+        title: "Edit toi",
+        form: req.body,
+        errors: errors,
+        types: TOI_TYPES,
+        toiId: req.params.id,
+      });
     }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "name": "toi-planner",
+  "version": "1.0.0",
+  "description": "Plan a Kazakh toi: guests, personal RSVP links and gifts",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "Iliyas Yelubay, Arman Ospanov",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

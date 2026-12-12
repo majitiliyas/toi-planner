@@ -1,0 +1,39 @@
+<%- include("../partials/header") %>
+
+<h1><%= title %></h1>
+
+<%- include("../partials/errors") %>
+
+<form action="/tois" method="POST" class="form">
+  <label class="field">Title
+    <input type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding" class="<%= errors.title ? "bad" : "" %>">
+  </label>
+
+  <fieldset class="field">
+    <legend>Type of toi</legend>
+    <% types.forEach((type) => { %>
+      <label><input type="radio" name="type" value="<%= type %>" <%= form.type === type ? "checked" : "" %>> <%= type %></label>
+    <% }) %>
+  </fieldset>
+
+  <label class="field">Date
+    <input type="date" name="date" value="<%= form.date %>" class="<%= errors.date ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Budget, ₸
+    <input type="number" name="budget" value="<%= form.budget %>" placeholder="5000000" class="<%= errors.budget ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Hall
+    <input type="text" name="hall" value="<%= form.hall %>" placeholder="Aq Saray Hall" class="<%= errors.hall ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Host
+    <input type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi" class="<%= errors.host ? "bad" : "" %>">
+  </label>
+
+  <button type="submit" class="btn">Create toi</button>
+  <a href="/tois">Cancel</a>
+</form>
+
+<%- include("../partials/footer") %>

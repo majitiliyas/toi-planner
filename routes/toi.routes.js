@@ -1,0 +1,11 @@
+import { Router } from "express";
+import toiController from "../controllers/toi.controller.js";
+
+const router = Router();
+
+// "/new" must be above "/:id", otherwise Express would read "new" as an id.
+router.get("/new", toiController.newForm);
+router.post("/", toiController.create);
+router.get("/:id", toiController.getById);
+
+export default router;

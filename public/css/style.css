@@ -25,3 +25,25 @@ body {
   margin: 0 auto;
   padding: 24px;
 }
+
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.bad {
+  border: 2px solid #b3261e;
+}
+
+.error-box {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  color: #7a2216;
+  background: #fbe4e0;
+}

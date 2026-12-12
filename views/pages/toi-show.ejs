@@ -1,0 +1,16 @@
+<%- include("../partials/header") %>
+
+<a href="/tois">&larr; All tois</a>
+
+<section>
+  <p><%= toi.type %></p>
+  <h1><%= toi.title %></h1>
+  <dl>
+    <dt>Date</dt><dd><%= formatDate(toi.date) %></dd>
+    <dt>Hall</dt><dd><%= toi.hall %></dd>
+    <dt>Host</dt><dd><%= toi.host %></dd>
+    <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
+  </dl>
+</section>
+
+<%- include("../partials/footer") %>

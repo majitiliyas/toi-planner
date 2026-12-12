@@ -3,6 +3,52 @@ import { getFormErrors } from "../helpers/formErrors.js";
 import { toInputDate } from "../helpers/format.js";
 
 class ToiController {
+  async getAll(req, res, next) {
+    try {
+      // String() protects from links like "?q=a&q=b", where Express gives an array.
+      const q = String(req.query.q || "").trim();
+      const type = String(req.query.type || "");
+      const sort = String(req.query.sort || "date_asc");
+
+      const filter = {};
+      if (q) {
+        // Escape special characters, otherwise a search like "(((" breaks the regex.
+        const safeText = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        // $or: the text can be in the title or in the hall. "i" ignores upper and lower case.
+        filter.$or = [
+          { title: { $regex: safeText, $options: "i" } },
+          { hall: { $regex: safeText, $options: "i" } },
+        ];
+      }
+      if (type) {
+        filter.type = type;
+      }
+
+      // 1 means from small to big, -1 means from big to small.
+      let sortRule = { date: 1 };
+      if (sort === "date_desc") {
+        sortRule = { date: -1 };
+      } else if (sort === "budget_asc") {
+        sortRule = { budget: 1 };
+      } else if (sort === "budget_desc") {
+        sortRule = { budget: -1 };
+      }
+
+      const tois = await Toi.find(filter).sort(sortRule);
+
+      res.render("pages/index", {
+        title: "All tois",
+        tois: tois,
+        q: q,
+        type: type,
+        sort: sort,
+        types: TOI_TYPES,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   newForm(req, res) {
     res.render("pages/toi-form", {
       title: "New toi",

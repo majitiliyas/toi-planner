@@ -1,0 +1,39 @@
+<%- include("../partials/header") %>
+
+<h1>Your tois</h1>
+
+<form action="/tois" method="GET" class="filters">
+  <input type="text" name="q" value="<%= q %>" placeholder="Search by title or hall">
+  <select name="type">
+    <option value="">All types</option>
+    <% types.forEach((t) => { %>
+      <option value="<%= t %>" <%= type === t ? "selected" : "" %>><%= t %></option>
+    <% }) %>
+  </select>
+  <select name="sort">
+    <option value="date_asc" <%= sort === "date_asc" ? "selected" : "" %>>Date: soonest first</option>
+    <option value="date_desc" <%= sort === "date_desc" ? "selected" : "" %>>Date: latest first</option>
+    <option value="budget_desc" <%= sort === "budget_desc" ? "selected" : "" %>>Budget: high to low</option>
+    <option value="budget_asc" <%= sort === "budget_asc" ? "selected" : "" %>>Budget: low to high</option>
+  </select>
+  <button type="submit" class="btn">Apply</button>
+  <a href="/tois">Reset</a>
+</form>
+
+<% if (tois.length === 0) { %>
+  <section class="empty">
+    <h2>No tois found</h2>
+    <p>Try another word, or plan a new toi.</p>
+    <a href="/tois/new" class="btn">+ New toi</a>
+  </section>
+<% } else { %>
+  <% tois.forEach((toi) => { %>
+    <a href="/tois/<%= toi._id %>" class="toi-row">
+      <span><%= toi.type %><%= isPassed(toi.date) ? " · Passed" : "" %></span>
+      <h2><%= toi.title %></h2>
+      <p><%= formatDate(toi.date) %> · <%= toi.hall %> · <%= formatMoney(toi.budget) %></p>
+    </a>
+  <% }) %>
+<% } %>
+
+<%- include("../partials/footer") %>

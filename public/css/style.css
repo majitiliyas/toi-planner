@@ -47,3 +47,17 @@ body {
   color: #7a2216;
   background: #fbe4e0;
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.toi-row {
+  display: block;
+  padding: 14px 0;
+  color: inherit;
+  border-top: 1px solid #d9cdb6;
+}

@@ -1,5 +1,6 @@
 import { Toi } from "../models/Toi.js";
 import { Guest, STATUSES } from "../models/Guest.js";
+import { Gift } from "../models/Gift.js";
 import { getFormErrors } from "../helpers/formErrors.js";
 
 class GuestController {
@@ -62,7 +63,15 @@ class GuestController {
       if (!guest) {
         return next();
       }
-      res.render("pages/guest-show", { title: guest.name, guest: guest });
+      const gifts = await Gift.find({ guest: guest._id }).sort({ createdAt: -1 });
+
+      res.render("pages/guest-show", {
+        title: guest.name,
+        guest: guest,
+        gifts: gifts,
+        form: { item: "", value: "" },
+        errors: {},
+      });
     } catch (error) {
       next(error);
     }
@@ -128,6 +137,8 @@ class GuestController {
       if (!guest) {
         return next();
       }
+      // Gifts of a deleted guest are removed too.
+      await Gift.deleteMany({ guest: guest._id });
       res.redirect(`/tois/${guest.toi}`);
     } catch (error) {
       next(error);

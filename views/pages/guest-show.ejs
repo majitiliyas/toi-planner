@@ -13,8 +13,36 @@
     <dt>Comment</dt><dd><%= guest.comment || "–" %></dd>
   </dl>
   <a href="/guests/<%= guest._id %>/edit" class="btn">Edit guest</a>
-  <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest?');">
+  <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest and their gifts?');">
     <button type="submit" class="btn btn-danger">Delete guest</button>
+  </form>
+</section>
+
+<section>
+  <h2>Gifts <small><%= gifts.length %></small></h2>
+  <% if (gifts.length === 0) { %>
+    <p>No gifts from this guest yet.</p>
+  <% } else { %>
+    <% gifts.forEach((gift) => { %>
+      <form action="/gifts/<%= gift._id %>?_method=DELETE" method="POST" class="gift-row" onsubmit="return confirm('Delete this gift?');">
+        <span><%= gift.item %></span>
+        <b><%= gift.value ? formatMoney(gift.value) : "–" %></b>
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    <% }) %>
+  <% } %>
+
+  <h3>Add a gift</h3>
+  <%- include("../partials/errors") %>
+  <form action="/gifts" method="POST" class="form">
+    <input type="hidden" name="guest" value="<%= guest._id %>">
+    <label class="field">Gift
+      <input type="text" name="item" value="<%= form.item %>" placeholder="Carpet, dombra" class="<%= errors.item ? "bad" : "" %>">
+    </label>
+    <label class="field">Value, ₸ (optional)
+      <input type="number" name="value" value="<%= form.value %>" placeholder="50000" class="<%= errors.value ? "bad" : "" %>">
+    </label>
+    <button type="submit" class="btn">Add gift</button>
   </form>
 </section>
 

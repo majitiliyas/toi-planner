@@ -76,3 +76,11 @@ body {
   flex-wrap: wrap;
   gap: 24px;
 }
+
+.gift-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #d9cdb6;
+}

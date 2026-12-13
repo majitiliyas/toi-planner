@@ -12,7 +12,7 @@
     <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
   </dl>
   <a href="/tois/<%= toi._id %>/edit" class="btn">Edit toi</a>
-  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi and all its guests? This cannot be undone.');">
+  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi and all its guests and gifts? This cannot be undone.');">
     <button type="submit" class="btn btn-danger">Delete toi</button>
   </form>
 </section>
@@ -36,6 +36,22 @@
         <b><%= guest.name %></b> · <%= guest.status %>
         <% if (guest.status === "coming") { %> · adults: <%= guest.adults %>, kids: <%= guest.kids %><% } %>
       </a>
+    <% }) %>
+  <% } %>
+</section>
+
+<section>
+  <h2>Gifts <small><%= gifts.length %></small></h2>
+  <% if (gifts.length === 0) { %>
+    <p>No gifts yet. Gifts are added on the page of a guest.</p>
+  <% } else { %>
+    <p>Total value: <b><%= formatMoney(giftsTotal) %></b></p>
+    <% gifts.forEach((gift) => { %>
+      <div class="gift-row">
+        <span><%= gift.item %></span>
+        <a href="/guests/<%= gift.guest._id %>"><%= gift.guest.name %></a>
+        <b><%= gift.value ? formatMoney(gift.value) : "–" %></b>
+      </div>
     <% }) %>
   <% } %>
 </section>

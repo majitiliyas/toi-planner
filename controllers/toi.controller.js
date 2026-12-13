@@ -1,5 +1,6 @@
 import { Toi, TOI_TYPES } from "../models/Toi.js";
 import { Guest } from "../models/Guest.js";
+import { Gift } from "../models/Gift.js";
 import { getFormErrors } from "../helpers/formErrors.js";
 import { toInputDate } from "../helpers/format.js";
 
@@ -128,7 +129,22 @@ class ToiController {
         }
       });
 
-      res.render("pages/toi-show", { title: toi.title, toi: toi, guests: guests, stats: stats });
+      // populate("guest") replaces the guest id with the guest document,
+      // so the page can show gift.guest.name.
+      const gifts = await Gift.find({ toi: toi._id }).populate("guest").sort({ createdAt: -1 });
+      let giftsTotal = 0;
+      gifts.forEach((gift) => {
+        giftsTotal += gift.value || 0;
+      });
+
+      res.render("pages/toi-show", {
+        title: toi.title,
+        toi: toi,
+        guests: guests,
+        stats: stats,
+        gifts: gifts,
+        giftsTotal: giftsTotal,
+      });
     } catch (error) {
       next(error);
     }
@@ -193,8 +209,9 @@ class ToiController {
       if (!toi) {
         return next();
       }
-      // Guests of a deleted toi are useless, so we remove them too.
+      // Guests and gifts of a deleted toi are useless, so we remove them too.
       await Guest.deleteMany({ toi: toi._id });
+      await Gift.deleteMany({ toi: toi._id });
       res.redirect("/tois");
     } catch (error) {
       next(error);

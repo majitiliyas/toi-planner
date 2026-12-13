@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { Toi } from "./models/Toi.js";
 import { Guest } from "./models/Guest.js";
+import { Gift } from "./models/Gift.js";
 
 dotenv.config();
 
@@ -49,11 +50,27 @@ const guests = [
   { toi: 3, name: "Akmaral Tulegenova", phone: "+77012345678", status: "coming", adults: 2, kids: 2, plusOne: "with family", comment: "" },
 ];
 
+// "guest" is the position of the guest in the list above.
+const gifts = [
+  { guest: 0, item: "Silver tea set", value: 85000 },
+  { guest: 1, item: "Money in an envelope", value: 50000 },
+  { guest: 3, item: "Handmade tekemet carpet", value: 250000 },
+  { guest: 5, item: "Dombra for the groom", value: 120000 },
+  { guest: 8, item: "Bed linen set", value: 40000 },
+  { guest: 10, item: "Gold ring for Alikhan", value: 150000 },
+  { guest: 14, item: "Kids bicycle", value: 70000 },
+  { guest: 15, item: "Ala zhip and white ribbon", value: 5000 },
+  { guest: 16, item: "Baby clothes set", value: 35000 },
+  { guest: 19, item: "Chapan (traditional robe)", value: 180000 },
+  { guest: 20, item: "Money in an envelope", value: 100000 },
+];
+
 async function seed() {
   try {
     await mongoose.connect(process.env.MONGO_URI);
 
     // Start from empty collections, so running the script twice does not make copies.
+    await Gift.deleteMany({});
     await Guest.deleteMany({});
     await Toi.deleteMany({});
     const createdTois = await Toi.insertMany(tois);
@@ -65,7 +82,15 @@ async function seed() {
     // create() fills the default "code" of every guest.
     const createdGuests = await Guest.create(guests);
 
-    console.log(`Seeded ${createdTois.length} tois and ${createdGuests.length} guests.`);
+    // The same for gifts: the position becomes the real guest, and the toi comes from this guest.
+    gifts.forEach((gift) => {
+      const guest = createdGuests[gift.guest];
+      gift.guest = guest._id;
+      gift.toi = guest.toi;
+    });
+    const createdGifts = await Gift.insertMany(gifts);
+
+    console.log(`Seeded ${createdTois.length} tois, ${createdGuests.length} guests and ${createdGifts.length} gifts.`);
   } catch (error) {
     console.log("Seeding failed:", error.message);
   } finally {

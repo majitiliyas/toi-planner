@@ -1,4 +1,5 @@
 import { Toi, TOI_TYPES } from "../models/Toi.js";
+import { Guest } from "../models/Guest.js";
 import { getFormErrors } from "../helpers/formErrors.js";
 import { toInputDate } from "../helpers/format.js";
 
@@ -112,7 +113,22 @@ class ToiController {
       if (!toi) {
         return next();
       }
-      res.render("pages/toi-show", { title: toi.title, toi: toi });
+      const guests = await Guest.find({ toi: toi._id }).sort({ name: 1 });
+
+      // Only guests who come are counted in adults and kids.
+      const stats = { adults: 0, kids: 0, declined: 0, waiting: 0 };
+      guests.forEach((guest) => {
+        if (guest.status === "coming") {
+          stats.adults += guest.adults;
+          stats.kids += guest.kids;
+        } else if (guest.status === "declined") {
+          stats.declined++;
+        } else {
+          stats.waiting++;
+        }
+      });
+
+      res.render("pages/toi-show", { title: toi.title, toi: toi, guests: guests, stats: stats });
     } catch (error) {
       next(error);
     }
@@ -177,6 +193,8 @@ class ToiController {
       if (!toi) {
         return next();
       }
+      // Guests of a deleted toi are useless, so we remove them too.
+      await Guest.deleteMany({ toi: toi._id });
       res.redirect("/tois");
     } catch (error) {
       next(error);

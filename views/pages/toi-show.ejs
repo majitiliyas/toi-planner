@@ -12,9 +12,32 @@
     <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
   </dl>
   <a href="/tois/<%= toi._id %>/edit" class="btn">Edit toi</a>
-  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi? This cannot be undone.');">
+  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi and all its guests? This cannot be undone.');">
     <button type="submit" class="btn btn-danger">Delete toi</button>
   </form>
+</section>
+
+<section class="stats">
+  <p><b><%= stats.adults %></b> adults coming</p>
+  <p><b><%= stats.kids %></b> kids coming</p>
+  <p><b><%= stats.declined %></b> declined</p>
+  <p><b><%= stats.waiting %></b> no answer yet</p>
+</section>
+
+<section>
+  <h2>Guests <small><%= guests.length %></small></h2>
+  <a href="/guests/new?toi=<%= toi._id %>" class="btn">+ Add guest</a>
+
+  <% if (guests.length === 0) { %>
+    <p>No guests yet. Add the first one.</p>
+  <% } else { %>
+    <% guests.forEach((guest) => { %>
+      <a href="/guests/<%= guest._id %>" class="toi-row">
+        <b><%= guest.name %></b> · <%= guest.status %>
+        <% if (guest.status === "coming") { %> · adults: <%= guest.adults %>, kids: <%= guest.kids %><% } %>
+      </a>
+    <% }) %>
+  <% } %>
 </section>
 
 <%- include("../partials/footer") %>

@@ -70,3 +70,9 @@ body {
 .pagination .active {
   font-weight: bold;
 }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}

@@ -1,0 +1,21 @@
+<%- include("../partials/header") %>
+
+<a href="/tois/<%= guest.toi._id %>">&larr; <%= guest.toi.title %></a>
+
+<section>
+  <p><%= guest.status %></p>
+  <h1><%= guest.name %></h1>
+  <dl>
+    <dt>Phone</dt><dd><%= guest.phone || "–" %></dd>
+    <dt>Adults</dt><dd><%= guest.adults %></dd>
+    <dt>Kids</dt><dd><%= guest.kids %></dd>
+    <dt>Coming with</dt><dd><%= guest.plusOne || "–" %></dd>
+    <dt>Comment</dt><dd><%= guest.comment || "–" %></dd>
+  </dl>
+  <a href="/guests/<%= guest._id %>/edit" class="btn">Edit guest</a>
+  <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest?');">
+    <button type="submit" class="btn btn-danger">Delete guest</button>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

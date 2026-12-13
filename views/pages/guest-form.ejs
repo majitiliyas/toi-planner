@@ -1,0 +1,46 @@
+<%- include("../partials/header") %>
+
+<a href="/tois/<%= toi._id %>">&larr; <%= toi.title %></a>
+<h1><%= title %></h1>
+
+<%- include("../partials/errors") %>
+
+<form action="<%= guestId ? "/guests/" + guestId + "?_method=PUT" : "/guests" %>" method="POST" class="form">
+  <input type="hidden" name="toi" value="<%= toi._id %>">
+
+  <label class="field">Name
+    <input type="text" name="name" value="<%= form.name %>" placeholder="Aigerim Nurlanovna" class="<%= errors.name ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Phone (optional)
+    <input type="tel" name="phone" value="<%= form.phone %>" placeholder="+77011234567" class="<%= errors.phone ? "bad" : "" %>">
+  </label>
+
+  <fieldset class="field">
+    <legend>Status</legend>
+    <% statuses.forEach((status) => { %>
+      <label><input type="radio" name="status" value="<%= status %>" <%= form.status === status ? "checked" : "" %>> <%= status %></label>
+    <% }) %>
+  </fieldset>
+
+  <label class="field">Adults
+    <input type="number" name="adults" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Kids
+    <input type="number" name="kids" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Coming with (optional)
+    <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and two kids" class="<%= errors.plusOne ? "bad" : "" %>">
+  </label>
+
+  <label class="field">Comment (optional)
+    <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
+  </label>
+
+  <button type="submit" class="btn"><%= guestId ? "Save changes" : "Add guest" %></button>
+  <a href="<%= guestId ? "/guests/" + guestId : "/tois/" + toi._id %>">Cancel</a>
+</form>
+
+<%- include("../partials/footer") %>

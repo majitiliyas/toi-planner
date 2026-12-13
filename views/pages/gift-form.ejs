@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+
+<a href="/guests/<%= gift.guest._id %>">&larr; <%= gift.guest.name %></a>
+<h1><%= title %></h1>
+
+<%- include("../partials/errors") %>
+
+<form action="/gifts/<%= gift._id %>?_method=PUT" method="POST" class="form">
+  <label class="field">Gift
+    <input type="text" name="item" value="<%= form.item %>" class="<%= errors.item ? "bad" : "" %>">
+  </label>
+  <label class="field">Value, ₸ (optional)
+    <input type="number" name="value" value="<%= form.value %>" class="<%= errors.value ? "bad" : "" %>">
+  </label>
+  <button type="submit" class="btn">Save changes</button>
+  <a href="/guests/<%= gift.guest._id %>">Cancel</a>
+</form>
+
+<%- include("../partials/footer") %>

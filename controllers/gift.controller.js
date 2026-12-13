@@ -36,6 +36,47 @@ class GiftController {
     }
   }
 
+  async editForm(req, res, next) {
+    try {
+      const gift = await Gift.findById(req.params.id).populate("guest");
+      if (!gift) {
+        return next();
+      }
+      res.render("pages/gift-form", { title: "Edit gift", gift: gift, form: gift, errors: {} });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async update(req, res, next) {
+    try {
+      const gift = await Gift.findById(req.params.id).populate("guest");
+      if (!gift) {
+        return next();
+      }
+
+      try {
+        const { item, value } = req.body;
+        // runValidators: without it the schema rules are skipped on update.
+        await Gift.findByIdAndUpdate(gift._id, { item, value }, { runValidators: true });
+        res.redirect(`/guests/${gift.guest._id}`);
+      } catch (error) {
+        const errors = getFormErrors(error);
+        if (!errors) {
+          return next(error);
+        }
+        res.status(400).render("pages/gift-form", {
+          title: "Edit gift",
+          gift: gift,
+          form: req.body,
+          errors: errors,
+        });
+      }
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async delete(req, res, next) {
     try {
       const gift = await Gift.findByIdAndDelete(req.params.id);

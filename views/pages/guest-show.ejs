@@ -27,6 +27,7 @@
       <form action="/gifts/<%= gift._id %>?_method=DELETE" method="POST" class="gift-row" onsubmit="return confirm('Delete this gift?');">
         <span><%= gift.item %></span>
         <b><%= gift.value ? formatMoney(gift.value) : "–" %></b>
+        <a href="/gifts/<%= gift._id %>/edit">Edit</a>
         <button type="submit" class="btn btn-danger">Delete</button>
       </form>
     <% }) %>

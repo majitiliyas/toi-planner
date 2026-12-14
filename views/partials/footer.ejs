@@ -1,12 +1,18 @@
   </main>
   <% if (!locals.bare) { %>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p class="footer-logo">Toi <i>Planner</i></p>
-        <p class="footer-line">Toi Planner · Iliyas Yelubay &amp; Arman Ospanov · Web Development II</p>
-      </div>
-    </footer>
+    <footer class="ftr">Toi Planner · Iliyas Yelubay &amp; Arman Ospanov · Web Development II</footer>
   <% } %>
+
+  <%# Forms with data-confirm-title open this dialog before they are sent (see main.js). %>
+  <dialog class="dlg" id="confirm" aria-labelledby="confirm-title">
+    <span class="dlg-ic"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></span>
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-text"></p>
+    <div class="dlg-act">
+      <button type="button" class="btn btn-line" id="confirm-no" autofocus>Keep it</button>
+      <button type="button" class="btn btn-danger" id="confirm-yes"></button>
+    </div>
+  </dialog>
   <script src="/js/main.js"></script>
 </body>
 </html>

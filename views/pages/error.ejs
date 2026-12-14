@@ -1,23 +1,21 @@
-<%- include("../partials/header") %>
+<%- include("../partials/header", { bodyClass: "night-page" }) %>
 
-<section class="night error-page">
-  <div class="wrap">
-    <p class="cap kicker">Error <%= status %></p>
-    <p class="error-code" aria-hidden="true"><%= status %></p>
-    <% if (status === 404) { %>
-      <h1>This page got lost on the way to the toi</h1>
-      <p class="muted">The page or record does not exist. Maybe the toi was deleted, or the link has a typo.</p>
-    <% } else { %>
-      <h1>The kazan boiled over</h1>
-      <p class="muted">Something went wrong on our side. Please try again in a minute.</p>
+<section class="errbox">
+  <% if (status === 404) { %>
+    <div class="bignum" role="img" aria-label="Error 404">4<%- include("../partials/shanyrak", { rays: 36, cls: "num-shan sway" }) %>4</div>
+    <h1>This page got lost on the way to the toi</h1>
+    <p>The page or record you are looking for does not exist, or it was deleted.</p>
+  <% } else { %>
+    <div class="bignum" role="img" aria-label="Error <%= status %>">5<%- include("../partials/shanyrak", { rays: 36, cls: "num-shan boil" }) %><%- include("../partials/shanyrak", { rays: 36, cls: "num-shan boil b2" }) %></div>
+    <h1>Something went wrong in the kitchen</h1>
+    <p>The kazan boiled over on our side. Nothing you did — please try again in a moment.</p>
+  <% } %>
+  <div class="eact">
+    <% if (status !== 404) { %>
+      <%# An empty href opens the same address again. %>
+      <a class="btn btn-gold" href=""><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Try again</a>
     <% } %>
-    <div class="form-actions">
-      <a href="/tois" class="btn btn-gold">Back to all tois</a>
-      <% if (status !== 404) { %>
-        <%# An empty href opens the same address again. %>
-        <a href="" class="btn btn-line">Try again</a>
-      <% } %>
-    </div>
+    <a class="btn <%= status === 404 ? "btn-gold" : "btn-night" %>" href="/tois"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Back to all tois</a>
   </div>
 </section>
 

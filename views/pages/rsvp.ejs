@@ -1,130 +1,135 @@
-<%- include("../partials/header", { bare: true }) %>
+<%- include("../partials/header", { bare: true, bodyClass: "rsvp" }) %>
 <%
   const date = guest.toi.date;
   const passed = isPassed(date);
-  const answerText = guest.status === "declined" ? "Can't come" : guest.status === "coming" ? "Coming" : "No answer yet";
 %>
 
-<% if (passed) { %>
-  <section class="rsvp-end">
-    <p class="cap kicker" lang="kk">Шақыру</p>
-    <div class="arch arch-small arch-faded" data-picture-slot aria-hidden="true"></div>
-    <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
-    <h1><%= guest.toi.title %></h1>
-    <p class="muted"><%= formatDate(date) %> · <%= guest.toi.hall %></p>
-    <div class="passed-card night" role="status">
-      <h2><i>This toi has passed</i></h2>
-      <p>Answers can no longer be changed. Your last answer:
-        <b><%= answerText %><% if (guest.status === "coming") { %>, adults: <%= guest.adults %>, kids: <%= guest.kids %><% } %></b>.
-        Thank you for being with the family!</p>
-    </div>
-  </section>
+<%- include("../partials/shanyrak", { rays: 48, cls: "rd rd1" }) %>
+<%- include("../partials/shanyrak", { rays: 48, cls: "rd rd2" }) %>
+<div class="rbar">
+  <%- include("../partials/shanyrak", { rays: 24, cls: "" }) %>
+  <span>Toi Planner</span>
+</div>
 
-<% } else if (saved) { %>
-  <section class="rsvp-saved night">
-    <div class="saved-mark" aria-hidden="true">
-      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-    </div>
-    <h1 class="thanks" lang="kk"><i>Рақмет!</i></h1>
-    <p class="saved-lead" role="status">Your answer is saved, <%= guest.name %>.</p>
-    <p class="muted">The family can see it right now.</p>
+<article class="card rise">
+  <span class="cc cc1"><%- include("../partials/corner") %></span>
+  <span class="cc cc2"><%- include("../partials/corner") %></span>
+  <span class="cc cc3"><%- include("../partials/corner") %></span>
+  <span class="cc cc4"><%- include("../partials/corner") %></span>
 
-    <dl class="summary">
-      <div><dt class="cap">Answer</dt><dd class="<%= guest.status === "declined" ? "no" : "yes" %>"><%= answerText %></dd></div>
-      <% if (guest.status === "coming") { %>
-        <div><dt class="cap">Adults / kids</dt><dd><%= guest.adults %> / <%= guest.kids %></dd></div>
-        <% if (guest.plusOne) { %>
-          <div><dt class="cap">Coming with</dt><dd><%= guest.plusOne %></dd></div>
-        <% } %>
-      <% } %>
-      <% if (guest.comment) { %>
-        <div><dt class="cap">Comment</dt><dd><i>“<%= guest.comment %>”</i></dd></div>
-      <% } %>
-      <div><dt class="cap">Toi</dt><dd><%= guest.toi.title %>, <%= formatDate(date) %></dd></div>
-    </dl>
+  <%# Arch for a photo. To add one: put it in public/img and use it instead of the shanyrak. %>
+  <div class="rtop" data-picture-slot>
+    <%- include("../partials/shanyrak", { rays: 48, cls: "rshan" }) %>
+  </div>
 
-    <a href="/rsvp/<%= guest.code %>" class="btn btn-line">Change my answer</a>
-    <p class="muted small">Works any time before the toi.</p>
-  </section>
+  <div class="rbody">
+    <p class="dear" lang="kk">Құрметті <%= guest.name %>!</p>
+    <p class="inv">You are warmly invited to</p>
+    <h1 class="rtitle"><%= guest.toi.title %></h1>
+    <p class="rtype"><%- include("../partials/kz", { kind: guest.toi.type }) %> · <%= guest.toi.type %></p>
+    <div class="divi"><i></i><%- include("../partials/shanyrak", { rays: 16, cls: "" }) %><i></i></div>
 
-<% } else { %>
-  <div class="rsvp">
-    <section class="rsvp-card night">
-      <p class="cap kicker"><span lang="kk">Шақыру</span> · Invitation</p>
-      <div class="arch" data-picture-slot aria-hidden="true"></div>
-      <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
-      <p class="muted">You are warmly invited to</p>
-      <h1><%= guest.toi.title %></h1>
-      <p class="cap rsvp-type"><%= guest.toi.type %></p>
-      <div class="date-block">
-        <p><span class="cap muted"><%= date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }) %></span>
-          <%= date.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) %></p>
-        <p class="day"><%= date.getUTCDate() %></p>
-        <p><span class="cap muted">Year</span><%= date.getUTCFullYear() %></p>
+    <div class="rinfo">
+      <div class="ri">
+        <i><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></i>
+        <div><small>Date</small><b><%= date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }) %>, <%= formatDate(date) %></b></div>
       </div>
-      <p class="hall"><%= guest.toi.hall %></p>
-      <p class="muted">Hosted by <%= guest.toi.host %></p>
-    </section>
+      <div class="ri">
+        <i><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></i>
+        <div><small>Hall</small><b><%= guest.toi.hall %></b></div>
+      </div>
+      <div class="ri">
+        <i><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></i>
+        <div><small>Host</small><b><%= guest.toi.host %></b></div>
+      </div>
+    </div>
 
-    <section class="rsvp-answer">
-      <p class="cap kicker">Your answer</p>
-      <h2>Will you join us?</h2>
+    <% if (passed) { %>
+      <div class="pbox" role="status">
+        <span class="tag past">Passed</span>
+        <h2>This toi has already passed</h2>
+        <p>Answers can no longer be changed. Thank you for being with the family!</p>
+        <p class="lastl">Your last answer</p>
+        <%- include("../partials/answer") %>
+      </div>
 
-      <%- include("../partials/errors") %>
+    <% } else if (saved) { %>
+      <div class="thanks">
+        <%# Confetti: 18 small pieces with their own place, delay, colour and angle. %>
+        <% const colors = ["#E7CC7A", "#1FA3B5", "#C9A227", "#9C2B3A", "#F6E7B0"]; %>
+        <% for (let i = 0; i < 18; i++) { %>
+          <i class="spark" style="--x:<%= (i * 5.7 + 2) % 98 %>%;--d:<%= (i % 6) * 0.2 %>s;--c:<%= colors[i % 5] %>;--r:<%= i * 37 %>deg" aria-hidden="true"></i>
+        <% } %>
+        <span class="bigck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <h2 lang="kk">Рақмет!</h2>
+        <p role="status">Your answer is saved, <%= guest.name %>. The family sees it right away.</p>
+        <%- include("../partials/answer") %>
+        <a class="btn btn-line" href="/rsvp/<%= guest.code %>"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Change my answer</a>
+        <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Plans change — this link works until the toi.</p>
+      </div>
 
+    <% } else { %>
       <%# novalidate: otherwise a wrong number in a hidden field silently blocks the button. The server checks everything. %>
-      <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form" novalidate>
-        <fieldset class="field">
-          <legend class="visually-hidden">Will you come?</legend>
-          <div class="choices">
-            <label class="chip choice choice-yes">
-              <input type="radio" name="status" value="coming" <%= form.status !== "declined" ? "checked" : "" %>>
-              <span>Yes, I will come</span>
-            </label>
-            <label class="chip choice choice-no">
-              <input type="radio" name="status" value="declined" <%= form.status === "declined" ? "checked" : "" %>>
-              <span>Sorry, I can't come</span>
-            </label>
-          </div>
-        </fieldset>
+      <form class="rform" action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" novalidate>
+        <%- include("../partials/errors") %>
+        <p class="q" id="question">Will you come?</p>
+        <div class="choices" role="radiogroup" aria-labelledby="question">
+          <label class="choice yes">
+            <input type="radio" name="status" value="coming" <%= form.status === "coming" ? "checked" : "" %>>
+            <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="ch-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            I will come
+          </label>
+          <label class="choice no">
+            <input type="radio" name="status" value="declined" <%= form.status === "declined" ? "checked" : "" %>>
+            <span class="ck"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <span class="ch-ic"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>
+            I can't come
+          </label>
+        </div>
+        <p class="need-msg" role="alert"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Please choose “I will come” or “I can't come”.</p>
 
-        <div class="coming-only form">
-          <div class="steppers">
-            <div class="field">
-              <label for="adults">Adults (with you)</label>
-              <div class="stepper">
-                <button type="button" class="step" data-step="-1" aria-label="Fewer adults">&minus;</button>
-                <input type="number" id="adults" name="adults" min="1" max="10" inputmode="numeric" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
-                <button type="button" class="step" data-step="1" aria-label="More adults">+</button>
+        <%# Shown only when "I will come" is chosen, the CSS does it with :has(). %>
+        <div class="comefields">
+          <div class="steps">
+            <div class="f <%= errors.adults ? "err" : "" %>">
+              <label class="fl" for="adults">Adults (with you)</label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Fewer adults"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input class="inp" type="number" id="adults" name="adults" min="1" max="10" inputmode="numeric" value="<%= form.adults %>">
+                <button type="button" data-step="1" aria-label="More adults"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
               </div>
-              <% if (errors.adults) { %><span class="field-error"><%= errors.adults %></span><% } %>
+              <%- include("../partials/msg", { text: errors.adults }) %>
             </div>
-            <div class="field">
-              <label for="kids">Kids</label>
-              <div class="stepper">
-                <button type="button" class="step" data-step="-1" aria-label="Fewer kids">&minus;</button>
-                <input type="number" id="kids" name="kids" min="0" max="10" inputmode="numeric" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
-                <button type="button" class="step" data-step="1" aria-label="More kids">+</button>
+            <div class="f <%= errors.kids ? "err" : "" %>">
+              <label class="fl" for="kids">Kids</label>
+              <div class="step">
+                <button type="button" data-step="-1" aria-label="Fewer kids"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input class="inp" type="number" id="kids" name="kids" min="0" max="10" inputmode="numeric" value="<%= form.kids %>">
+                <button type="button" data-step="1" aria-label="More kids"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
               </div>
-              <% if (errors.kids) { %><span class="field-error"><%= errors.kids %></span><% } %>
+              <%- include("../partials/msg", { text: errors.kids }) %>
             </div>
           </div>
-          <label class="field">Coming with (optional)
-            <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with my husband and son" class="<%= errors.plusOne ? "bad" : "" %>">
-            <% if (errors.plusOne) { %><span class="field-error"><%= errors.plusOne %></span><% } %>
+          <label class="f <%= errors.plusOne ? "err" : "" %>">
+            <span class="fl">Coming with <em>optional</em></span>
+            <input class="inp" type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and son">
+            <%- include("../partials/msg", { text: errors.plusOne }) %>
           </label>
         </div>
 
-        <label class="field">Comment (optional)
-          <textarea name="comment" rows="2" placeholder="A wish for the family, or why you can't come" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
-          <% if (errors.comment) { %><span class="field-error"><%= errors.comment %></span><% } %>
+        <label class="f <%= errors.comment ? "err" : "" %>">
+          <span class="fl">Comment <em>optional</em></span>
+          <textarea class="inp" name="comment" rows="3" placeholder="Why you can't come, or a wish for the family"><%= form.comment %></textarea>
+          <%- include("../partials/msg", { text: errors.comment }) %>
         </label>
 
-        <button type="submit" class="btn btn-save">Save my answer</button>
-        <p class="muted small">Plans change — you can update your answer here any time before the toi.</p>
+        <button type="submit" class="btn btn-gold save">Save my answer</button>
+        <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>Plans change — you can update your answer here any time before the toi.</p>
       </form>
-    </section>
+    <% } %>
   </div>
-<% } %>
+</article>
+<p class="rfoot">Your personal link · no sign-in needed</p>
 
 <%- include("../partials/footer", { bare: true }) %>

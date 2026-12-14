@@ -1,43 +1,31 @@
-# Toi Planner — Night shanyrak
+# Toi Planner: design
 
-Styles live in `public/css/style.css`. Pages are EJS templates, the browser script is `public/js/main.js`.
+Source: our design file `Toi_Planner_design_system_SIMPLE.html` (colours, components, all screens, motion).
 
-## Colours (CSS variables in `:root`)
+## Idea
+Gold light on a turquoise night for the guest's invitation, calm ivory paper for the organiser.
 
-| Variable | Value | Use |
-|---|---|---|
-| `--night` | `#0b2a30` | hero, footer, main buttons |
-| `--ivory` | `#f6f0e4` | page background |
-| `--ink` | `#16181a` | text and field lines |
-| `--gold` | `#e7cc7a` | accent on the dark background |
-| `--gold-deep` | `#7d600a` | small gold text on ivory |
-| `--turquoise` | `#0e5e6f` | focus ring, gift total |
-| `--green` / `--red` | `#1f6b41` / `#b3261e` | coming / declined, errors |
+## Colours and type
+All colours, shadows and fonts are variables at the top of `public/css/style.css`.
+Headings: Cormorant Garamond. Text: Manrope. Both support Kazakh letters.
 
-## Type
+## Shared pieces (`views/partials/`)
+- `header`, `footer` (with the delete dialog)
+- `shanyrak`, `corner`: ornaments drawn in SVG
+- `icons`: one set of SVG icons
+- `badge`, `kz`: type of the toi and its Kazakh name
+- `errors`, `msg`: form errors
+- `answer`: the saved RSVP answer
 
-- Cormorant Garamond: headings, values, field text.
-- Manrope: interface text, buttons, labels.
-- Both are loaded from Google Fonts and have Kazakh letters.
+## Behaviour (`public/js/main.js`)
+Copy link with a message, "-" and "+" buttons, "choose an answer" check, delete dialog.
 
-## Components
+## Accessibility
+Buttons are at least 44px high, fields have labels, the keyboard focus is visible,
+all movement stops with "reduce motion".
 
-- `.btn` (`.btn-gold`, `.btn-line`, `.btn-danger`), `.icon-btn` — at least 44px high.
-- `.field` with underline inputs, `.field-error` under a wrong field, `.error-box` above the form.
-- `.chips` — real radio buttons that look like pills.
-- `.status` — a dot and a word, so colour is never the only sign.
-- `.guests` — a table on wide screens, cards on phones.
-- `.toast` — "Link copied". `.empty` — empty lists. `.arch`, `.ring` — frames for photos.
-
-## Rules
-
-- No frontend frameworks or animation libraries. Icons are inline SVG.
-- Animation is only a small press effect and hover colours, and is off with `prefers-reduced-motion`.
-- Delete actions use the browser's `confirm()`.
-
-## What differs from the mockups
-
-- No toi time (18:00): the data has no time.
-- No answer counts on the home list: the list page does not receive guests.
-- No "Guests" link in the header: there is no such page.
-- Photo frames show the shanyrak emblem until real photos are added.
+## Differences from the design file
+- No "who is coming" line on the toi cards of the home page: the controller does not count it.
+- Photo places show the shanyrak until we add our own photos (`data-picture-slot`).
+- The gifts on the guest page also have an edit button.
+- The invitation link is shown as `/rsvp/<code>`; "Copy link" copies the full address.

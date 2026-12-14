@@ -1,60 +1,75 @@
 <%- include("../partials/header") %>
 
-<div class="split">
-  <section class="night split-intro">
-    <p class="cap kicker"><%= toiId ? "Change the details" : "Step 1 of 2" %></p>
+<div class="main">
+  <a class="back" href="<%= toiId ? "/tois/" + toiId : "/tois" %>"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><%= toiId ? "Back to the toi" : "All tois" %></a>
+  <div class="fhead">
     <h1><%= title %></h1>
-    <p class="muted">The main details of the celebration. Guests and their personal invitations come next.</p>
-  </section>
+    <p class="kzs2"><span lang="kk"><%= toiId ? "Тойды өзгерту" : "Жаңа той" %></span> · the main details of the celebration</p>
+  </div>
 
-  <section class="split-body">
-    <%- include("../partials/errors") %>
-
+  <div class="fgrid">
     <%# novalidate: the server checks the fields and shows all messages together. %>
-    <form action="<%= toiId ? "/tois/" + toiId + "?_method=PUT" : "/tois" %>" method="POST" class="form" novalidate>
-      <label class="field">Title
-        <input type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding" class="<%= errors.title ? "bad" : "" %>">
-        <% if (errors.title) { %><span class="field-error"><%= errors.title %></span><% } %>
-      </label>
+    <form class="fcard rise" action="<%= toiId ? "/tois/" + toiId + "?_method=PUT" : "/tois" %>" method="POST" novalidate>
+      <span class="tc-crn"><%- include("../partials/corner") %></span>
+      <%- include("../partials/errors") %>
 
-      <fieldset class="field">
-        <legend>Type of toi</legend>
-        <div class="chips">
-          <% types.forEach((type) => { %>
-            <label class="chip"><input type="radio" name="type" value="<%= type %>" <%= form.type === type ? "checked" : "" %>><span><%= type %></span></label>
-          <% }) %>
-        </div>
-        <% if (errors.type) { %><span class="field-error"><%= errors.type %></span><% } %>
-      </fieldset>
-
-      <div class="form-row">
-        <label class="field">Date
-          <input type="date" name="date" value="<%= form.date %>" class="<%= errors.date ? "bad" : "" %>">
-          <% if (errors.date) { %><span class="field-error"><%= errors.date %></span><% } %>
+      <div class="fields">
+        <label class="f full <%= errors.title ? "err" : "" %>">
+          <span class="fl">Title</span>
+          <input class="inp" type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding">
+          <%- include("../partials/msg", { text: errors.title }) %>
         </label>
-        <label class="field">Budget, ₸
-          <input type="number" name="budget" value="<%= form.budget %>" placeholder="5000000" inputmode="numeric" class="<%= errors.budget ? "bad" : "" %>">
-          <% if (errors.budget) { %><span class="field-error"><%= errors.budget %></span><% } %>
+        <label class="f <%= errors.type ? "err" : "" %>">
+          <span class="fl">Type</span>
+          <select class="inp" name="type">
+            <option value="">Choose the type</option>
+            <% types.forEach((type) => { %>
+              <option value="<%= type %>" <%= form.type === type ? "selected" : "" %>><%= type %></option>
+            <% }) %>
+          </select>
+          <%- include("../partials/msg", { text: errors.type }) %>
+        </label>
+        <label class="f <%= errors.date ? "err" : "" %>">
+          <span class="fl">Date</span>
+          <input class="inp" type="date" name="date" value="<%= form.date %>">
+          <%- include("../partials/msg", { text: errors.date }) %>
+        </label>
+        <label class="f <%= errors.hall ? "err" : "" %>">
+          <span class="fl">Hall</span>
+          <input class="inp" type="text" name="hall" value="<%= form.hall %>" placeholder="Aq Saray Hall">
+          <%- include("../partials/msg", { text: errors.hall }) %>
+        </label>
+        <label class="f <%= errors.host ? "err" : "" %>">
+          <span class="fl">Host</span>
+          <input class="inp" type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi">
+          <%- include("../partials/msg", { text: errors.host }) %>
+        </label>
+        <label class="f full <%= errors.budget ? "err" : "" %>">
+          <span class="fl">Budget, ₸</span>
+          <input class="inp" type="number" name="budget" value="<%= form.budget %>" placeholder="5000000" inputmode="numeric">
+          <%- include("../partials/msg", { text: errors.budget }) %>
         </label>
       </div>
 
-      <div class="form-row">
-        <label class="field">Hall
-          <input type="text" name="hall" value="<%= form.hall %>" placeholder="Aq Saray Hall" class="<%= errors.hall ? "bad" : "" %>">
-          <% if (errors.hall) { %><span class="field-error"><%= errors.hall %></span><% } %>
-        </label>
-        <label class="field">Host
-          <input type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi" class="<%= errors.host ? "bad" : "" %>">
-          <% if (errors.host) { %><span class="field-error"><%= errors.host %></span><% } %>
-        </label>
-      </div>
-
-      <div class="form-actions">
-        <button type="submit" class="btn"><%= toiId ? "Save changes" : "Create toi" %></button>
-        <a href="<%= toiId ? "/tois/" + toiId : "/tois" %>" class="text-link">Cancel</a>
+      <div class="factions">
+        <button type="submit" class="btn btn-gold"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><%= toiId ? "Save changes" : "Create toi" %></button>
+        <a class="btn btn-ghost" href="<%= toiId ? "/tois/" + toiId : "/tois" %>">Cancel</a>
       </div>
     </form>
-  </section>
+    <aside class="fside">
+      <div class="arch" data-picture-slot aria-hidden="true">
+        <%- include("../partials/shanyrak", { rays: 36, cls: "arch-shan" }) %>
+      </div>
+      <div class="tip">
+        <h2>After saving</h2>
+        <ol>
+          <li>Add guests one by one.</li>
+          <li>Copy each guest's personal link.</li>
+          <li>Send it in WhatsApp and watch the counters.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
 </div>
 
 <%- include("../partials/footer") %>

@@ -1,0 +1,14 @@
+<%# The saved answer of a guest as small chips. %>
+<div class="sumrow">
+  <% if (guest.status === "coming") { %>
+    <span class="chip ok">Coming</span>
+    <span class="chip"><%= guest.adults %> <%= guest.adults === 1 ? "adult" : "adults" %></span>
+    <span class="chip"><%= guest.kids %> <%= guest.kids === 1 ? "kid" : "kids" %></span>
+    <% if (guest.plusOne) { %><span class="chip"><%= guest.plusOne %></span><% } %>
+  <% } else if (guest.status === "declined") { %>
+    <span class="chip no">Can't come</span>
+  <% } else { %>
+    <span class="chip">No answer yet</span>
+  <% } %>
+  <% if (guest.comment) { %><span class="chip">“<%= guest.comment %>”</span><% } %>
+</div>

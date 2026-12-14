@@ -1,59 +1,131 @@
 <%- include("../partials/header") %>
+<%
+  // Days from today to the day of the toi. Both are counted from midnight UTC.
+  const now = new Date();
+  const daysLeft = Math.round((toi.date - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+  const statusNames = { coming: "Coming", declined: "Declined", invited: "Invited" };
+%>
 
-<a href="/tois">&larr; All tois</a>
-
-<section>
-  <p><%= toi.type %></p>
-  <h1><%= toi.title %></h1>
-  <dl>
-    <dt>Date</dt><dd><%= formatDate(toi.date) %></dd>
-    <dt>Hall</dt><dd><%= toi.hall %></dd>
-    <dt>Host</dt><dd><%= toi.host %></dd>
-    <dt>Budget</dt><dd><%= formatMoney(toi.budget) %></dd>
-  </dl>
-  <a href="/tois/<%= toi._id %>/edit" class="btn">Edit toi</a>
-  <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi and all its guests and gifts? This cannot be undone.');">
-    <button type="submit" class="btn btn-danger">Delete toi</button>
-  </form>
-</section>
-
-<section class="stats">
-  <p><b><%= stats.adults %></b> adults coming</p>
-  <p><b><%= stats.kids %></b> kids coming</p>
-  <p><b><%= stats.declined %></b> declined</p>
-  <p><b><%= stats.waiting %></b> no answer yet</p>
-</section>
-
-<section>
-  <h2>Guests <small><%= guests.length %></small></h2>
-  <a href="/guests/new?toi=<%= toi._id %>" class="btn">+ Add guest</a>
-
-  <% if (guests.length === 0) { %>
-    <p>No guests yet. Add the first one.</p>
-  <% } else { %>
-    <% guests.forEach((guest) => { %>
-      <a href="/guests/<%= guest._id %>" class="toi-row">
-        <b><%= guest.name %></b> · <%= guest.status %>
-        <% if (guest.status === "coming") { %> · adults: <%= guest.adults %>, kids: <%= guest.kids %><% } %>
-      </a>
-    <% }) %>
-  <% } %>
-</section>
-
-<section>
-  <h2>Gifts <small><%= gifts.length %></small></h2>
-  <% if (gifts.length === 0) { %>
-    <p>No gifts yet. Gifts are added on the page of a guest.</p>
-  <% } else { %>
-    <p>Total value: <b><%= formatMoney(giftsTotal) %></b></p>
-    <% gifts.forEach((gift) => { %>
-      <div class="gift-row">
-        <span><%= gift.item %></span>
-        <a href="/guests/<%= gift.guest._id %>"><%= gift.guest.name %></a>
-        <b><%= gift.value ? formatMoney(gift.value) : "–" %></b>
+<section class="night">
+  <div class="wrap toi-hero">
+    <div>
+      <a href="/tois" class="text-link">&larr; All tois</a>
+      <p class="cap kicker"><%= toi.type %></p>
+      <h1><%= toi.title %></h1>
+      <dl class="facts">
+        <div><dt class="cap muted">Date</dt><dd><%= formatDate(toi.date) %></dd></div>
+        <div><dt class="cap muted">Hall</dt><dd><%= toi.hall %></dd></div>
+        <div><dt class="cap muted">Host</dt><dd><%= toi.host %></dd></div>
+        <div><dt class="cap muted">Budget</dt><dd><%= formatMoney(toi.budget) %></dd></div>
+      </dl>
+      <div class="form-actions">
+        <a href="/tois/<%= toi._id %>/edit" class="btn btn-line">Edit toi</a>
+        <form action="/tois/<%= toi._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this toi with its <%= guests.length %> guests and <%= gifts.length %> gifts? This cannot be undone.');">
+          <button type="submit" class="btn btn-danger">Delete toi</button>
+        </form>
       </div>
-    <% }) %>
-  <% } %>
+    </div>
+    <div class="countdown">
+      <% if (daysLeft > 0) { %>
+        <b><%= daysLeft %></b><span class="cap">days to go</span>
+      <% } else if (daysLeft === 0) { %>
+        <b>Today</b><span class="cap">is the toi</span>
+      <% } else { %>
+        <b>Passed</b><span class="cap">thank you</span>
+      <% } %>
+    </div>
+  </div>
 </section>
+
+<div class="wrap">
+  <section class="stats" aria-label="Answers">
+    <p><b><%= stats.adults %></b> <span class="cap dot dot-coming">Adults coming</span></p>
+    <p><b><%= stats.kids %></b> <span class="cap dot dot-kids">Kids coming</span></p>
+    <p><b><%= stats.declined %></b> <span class="cap dot dot-declined">Declined</span></p>
+    <p><b><%= stats.waiting %></b> <span class="cap dot dot-invited">No answer yet</span></p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="cap kicker">02 — Guest list</p>
+        <h2 class="section-title">Guests <small><%= guests.length %></small></h2>
+      </div>
+      <a href="/guests/new?toi=<%= toi._id %>" class="btn">+ Add guest</a>
+    </div>
+
+    <% if (guests.length === 0) { %>
+      <div class="empty">
+        <img src="/img/shanyrak.svg" alt="" width="72" height="72">
+        <h3>No guests yet</h3>
+        <p class="muted">Add the first one and send them their personal link.</p>
+      </div>
+    <% } else { %>
+      <table class="guests">
+        <thead>
+          <tr>
+            <th scope="col">Guest</th>
+            <th scope="col">Status</th>
+            <th scope="col">Adults / kids</th>
+            <th scope="col">Coming with</th>
+            <th scope="col">Comment</th>
+            <th scope="col">Updated</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% guests.forEach((guest) => { %>
+            <tr>
+              <td>
+                <a href="/guests/<%= guest._id %>" class="guest-name"><%= guest.name %></a>
+                <span class="muted small"><%= guest.phone || "" %></span>
+              </td>
+              <td data-label="Status"><span class="cap status status-<%= guest.status %>"><%= statusNames[guest.status] %></span></td>
+              <td data-label="Adults / kids"><%= guest.status === "coming" ? guest.adults + " / " + guest.kids : "—" %></td>
+              <td data-label="Coming with"><%= guest.plusOne || "—" %></td>
+              <td data-label="Comment"><%= guest.comment || "—" %></td>
+              <td data-label="Updated" class="muted small"><%= formatDate(guest.updatedAt) %></td>
+              <td class="row-actions">
+                <button type="button" class="btn btn-line btn-small copy-link" data-link="/rsvp/<%= guest.code %>">Copy link</button>
+                <a href="/guests/<%= guest._id %>/edit" class="icon-btn" aria-label="Edit <%= guest.name %>">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+                </a>
+                <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest and their gifts?');">
+                  <button type="submit" class="icon-btn danger" aria-label="Delete <%= guest.name %>">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </section>
+
+  <section class="section gifts">
+    <div>
+      <p class="cap kicker">03 — Gifts</p>
+      <h2 class="section-title" lang="kk">Сыйлықтар</h2>
+      <p class="muted">Added on each guest's page.</p>
+      <% if (gifts.length > 0) { %>
+        <p class="gifts-total"><span class="cap muted">Total value</span> <%= formatMoney(giftsTotal) %></p>
+      <% } %>
+    </div>
+    <% if (gifts.length === 0) { %>
+      <p class="muted">No gifts yet.</p>
+    <% } else { %>
+      <ul class="gift-list">
+        <% gifts.forEach((gift) => { %>
+          <li class="gift-row">
+            <span class="gift-name"><%= gift.item %></span>
+            <a href="/guests/<%= gift.guest._id %>" class="muted"><%= gift.guest.name %></a>
+            <b><%= gift.value ? formatMoney(gift.value) : "—" %></b>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+</div>
 
 <%- include("../partials/footer") %>

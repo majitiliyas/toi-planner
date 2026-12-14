@@ -1,48 +1,101 @@
 <%- include("../partials/header") %>
 
-<h1>Your tois <small><%= total %></small></h1>
+<section class="night hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="cap kicker">Planner for Kazakh celebrations</p>
+      <h1>Every toi, <i>beautifully</i> held.</h1>
+      <p class="hero-text">Weddings, sundet toi, tusau kesu and anniversaries. Guests answer from a personal link — the family sees every answer at once.</p>
+      <div class="hero-actions">
+        <a href="/tois/new" class="btn btn-gold">Plan a toi</a>
+        <a href="#tois" class="btn btn-line">See all tois</a>
+      </div>
+    </div>
+    <%# Round frame for a photo. To add one: put it in public/img and set it as the background of .ring-photo. %>
+    <div class="ring" aria-hidden="true"><div class="ring-photo"></div></div>
+  </div>
+  <p class="strip" lang="kk">Үйлену той · Сүндет той · Тұсау кесер · Мерейтой · Қыз ұзату · Беташар</p>
+</section>
 
-<form action="/tois" method="GET" class="filters">
-  <input type="text" name="q" value="<%= q %>" placeholder="Search by title or hall">
-  <select name="type">
-    <option value="">All types</option>
-    <% types.forEach((t) => { %>
-      <option value="<%= t %>" <%= type === t ? "selected" : "" %>><%= t %></option>
-    <% }) %>
-  </select>
-  <select name="sort">
-    <option value="date_asc" <%= sort === "date_asc" ? "selected" : "" %>>Date: soonest first</option>
-    <option value="date_desc" <%= sort === "date_desc" ? "selected" : "" %>>Date: latest first</option>
-    <option value="budget_desc" <%= sort === "budget_desc" ? "selected" : "" %>>Budget: high to low</option>
-    <option value="budget_asc" <%= sort === "budget_asc" ? "selected" : "" %>>Budget: low to high</option>
-  </select>
-  <button type="submit" class="btn">Apply</button>
-  <a href="/tois">Reset</a>
-</form>
+<section class="wrap section" id="tois">
+  <p class="cap kicker">01 — Celebrations</p>
+  <h2 class="section-title">Your tois <small><%= total %></small></h2>
 
-<% if (tois.length === 0) { %>
-  <section class="empty">
-    <h2>No tois found</h2>
-    <p>Try another word, or plan a new toi.</p>
-    <a href="/tois/new" class="btn">+ New toi</a>
-  </section>
-<% } else { %>
-  <% tois.forEach((toi) => { %>
-    <a href="/tois/<%= toi._id %>" class="toi-row">
-      <span><%= toi.type %><%= isPassed(toi.date) ? " · Passed" : "" %></span>
-      <h2><%= toi.title %></h2>
-      <p><%= formatDate(toi.date) %> · <%= toi.hall %> · <%= formatMoney(toi.budget) %></p>
-    </a>
-  <% }) %>
+  <form action="/tois" method="GET" class="filters">
+    <label class="field filters-search">Search by title or hall
+      <input type="text" name="q" value="<%= q %>" placeholder="Aq Saray, wedding…">
+    </label>
+    <label class="field">Type
+      <select name="type">
+        <option value="">All types</option>
+        <% types.forEach((t) => { %>
+          <option value="<%= t %>" <%= type === t ? "selected" : "" %>><%= t %></option>
+        <% }) %>
+      </select>
+    </label>
+    <fieldset class="field filters-sort">
+      <legend>Sort</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="sort" value="date_asc" <%= sort === "date_asc" ? "checked" : "" %>><span>Date: soonest first</span></label>
+        <label class="chip"><input type="radio" name="sort" value="date_desc" <%= sort === "date_desc" ? "checked" : "" %>><span>Date: latest first</span></label>
+        <label class="chip"><input type="radio" name="sort" value="budget_desc" <%= sort === "budget_desc" ? "checked" : "" %>><span>Budget: high to low</span></label>
+        <label class="chip"><input type="radio" name="sort" value="budget_asc" <%= sort === "budget_asc" ? "checked" : "" %>><span>Budget: low to high</span></label>
+      </div>
+    </fieldset>
+    <div class="form-actions">
+      <button type="submit" class="btn">Apply</button>
+      <a href="/tois" class="text-link">Reset</a>
+    </div>
+  </form>
 
-  <% if (totalPages > 1) { %>
-    <nav class="pagination" aria-label="Pages">
-      <% for (let p = 1; p <= totalPages; p++) { %>
-        <%# The link keeps the search, filter and sort of the current page. %>
-        <a href="/tois?q=<%= encodeURIComponent(q) %>&type=<%= encodeURIComponent(type) %>&sort=<%= encodeURIComponent(sort) %>&page=<%= p %>" class="<%= p === page ? "active" : "" %>"><%= p %></a>
+  <% if (tois.length === 0) { %>
+    <div class="empty">
+      <img src="/img/shanyrak.svg" alt="" width="72" height="72">
+      <h3>No tois found</h3>
+      <p class="muted">Try another word, or plan a new toi.</p>
+      <a href="/tois/new" class="btn">+ New toi</a>
+    </div>
+  <% } else { %>
+    <ul class="toi-list">
+      <% tois.forEach((toi) => { %>
+        <li>
+          <a href="/tois/<%= toi._id %>" class="toi-row <%= isPassed(toi.date) ? "is-passed" : "" %>">
+            <div class="toi-date">
+              <span class="day"><%= toi.date.getUTCDate() %></span>
+              <span class="cap muted"><%= toi.date.toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }) %></span>
+            </div>
+            <div class="toi-main">
+              <p class="toi-meta">
+                <span class="cap type" data-type="<%= toi.type %>"><%= toi.type %></span>
+                <span class="cap badge"><%= isPassed(toi.date) ? "Passed" : "Upcoming" %></span>
+              </p>
+              <h3><%= toi.title %></h3>
+              <p class="muted"><%= toi.hall %> · <%= toi.host %></p>
+            </div>
+            <p class="toi-budget"><span class="cap muted">Budget</span> <%= formatMoney(toi.budget) %></p>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+
+    <div class="list-end">
+      <%# 6 is PAGE_SIZE of the toi controller. %>
+      <p class="muted">Showing <%= (page - 1) * 6 + 1 %>–<%= (page - 1) * 6 + tois.length %> of <%= total %></p>
+      <% if (totalPages > 1) { %>
+        <%# The links keep the search, filter and sort of the current page. %>
+        <% const base = "/tois?q=" + encodeURIComponent(q) + "&type=" + encodeURIComponent(type) + "&sort=" + encodeURIComponent(sort) + "&page="; %>
+        <nav class="pagination" aria-label="Pages">
+          <% for (let p = 1; p <= totalPages; p++) { %>
+            <a href="<%= base + p %>" <% if (p === page) { %>class="active" aria-current="page"<% } %>><%= p %></a>
+          <% } %>
+          <% if (page < totalPages) { %>
+            <a href="<%= base + (page + 1) %>">Next →</a>
+          <% } %>
+        </nav>
       <% } %>
-    </nav>
+    </div>
   <% } %>
-<% } %>
+</section>
 
 <%- include("../partials/footer") %>

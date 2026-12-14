@@ -2241,7 +2241,7 @@ body:not(.rsvp):not(.night-page) #main > .main {
 .crumb2 a,
 .errsum a {
   display: inline-block;
-  padding-block: 11px;
+  padding-block: 13px;
 }
 
 .logo,

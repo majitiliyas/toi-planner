@@ -49,3 +49,8 @@ if (comingFields) {
   });
   updateFields();
 }
+
+// Screen readers should know which fields have an error.
+document.querySelectorAll(".bad").forEach((field) => {
+  field.setAttribute("aria-invalid", "true");
+});

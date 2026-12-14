@@ -1,61 +1,130 @@
-<%- include("../partials/header") %>
+<%- include("../partials/header", { bare: true }) %>
+<%
+  const date = guest.toi.date;
+  const passed = isPassed(date);
+  const answerText = guest.status === "declined" ? "Can't come" : guest.status === "coming" ? "Coming" : "No answer yet";
+%>
 
-<section>
-  <p>Құрметті <%= guest.name %>!</p>
-  <p>You are warmly invited to</p>
-  <h1><%= guest.toi.title %></h1>
-  <dl>
-    <dt>Date</dt><dd><%= formatDate(guest.toi.date) %></dd>
-    <dt>Place</dt><dd><%= guest.toi.hall %></dd>
-    <dt>Hosted by</dt><dd><%= guest.toi.host %></dd>
-  </dl>
+<% if (passed) { %>
+  <section class="rsvp-end">
+    <p class="cap kicker" lang="kk">Шақыру</p>
+    <div class="arch arch-small arch-faded" aria-hidden="true"></div>
+    <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
+    <h1><%= guest.toi.title %></h1>
+    <p class="muted"><%= formatDate(date) %> · <%= guest.toi.hall %></p>
+    <div class="passed-card night" role="status">
+      <h2><i>This toi has passed</i></h2>
+      <p>Answers can no longer be changed. Your last answer:
+        <b><%= answerText %><% if (guest.status === "coming") { %>, adults: <%= guest.adults %>, kids: <%= guest.kids %><% } %></b>.
+        Thank you for being with the family!</p>
+    </div>
+  </section>
 
-  <% if (isPassed(guest.toi.date)) { %>
-    <p>This toi has already passed. Thank you for being with us!</p>
-  <% } else { %>
-    <% if (saved) { %>
-      <p class="success">Рақмет! Your answer is saved. You can change it here any time before the toi.</p>
-    <% } %>
+<% } else if (saved) { %>
+  <section class="rsvp-saved night">
+    <div class="saved-mark" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1 class="thanks" lang="kk"><i>Рақмет!</i></h1>
+    <p class="saved-lead" role="status">Your answer is saved, <%= guest.name %>.</p>
+    <p class="muted">The family can see it right now.</p>
 
-    <%- include("../partials/errors") %>
+    <dl class="summary">
+      <div><dt class="cap">Answer</dt><dd class="<%= guest.status === "declined" ? "no" : "yes" %>"><%= answerText %></dd></div>
+      <% if (guest.status === "coming") { %>
+        <div><dt class="cap">Adults / kids</dt><dd><%= guest.adults %> / <%= guest.kids %></dd></div>
+        <% if (guest.plusOne) { %>
+          <div><dt class="cap">Coming with</dt><dd><%= guest.plusOne %></dd></div>
+        <% } %>
+      <% } %>
+      <% if (guest.comment) { %>
+        <div><dt class="cap">Comment</dt><dd><i>“<%= guest.comment %>”</i></dd></div>
+      <% } %>
+      <div><dt class="cap">Toi</dt><dd><%= guest.toi.title %>, <%= formatDate(date) %></dd></div>
+    </dl>
 
-    <%# novalidate: otherwise a wrong number in a hidden field silently blocks the button. The server checks everything. %>
-    <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form" novalidate>
-      <fieldset class="field">
-        <legend>Your answer</legend>
-        <label><input type="radio" name="status" value="coming" <%= form.status !== "declined" ? "checked" : "" %>> I will come</label>
-        <label><input type="radio" name="status" value="declined" <%= form.status === "declined" ? "checked" : "" %>> I can't come</label>
-      </fieldset>
+    <a href="/rsvp/<%= guest.code %>" class="btn btn-line">Change my answer</a>
+    <p class="muted small">Works any time before the toi.</p>
+  </section>
 
-      <div class="coming-only form">
-        <div class="field">
-          <label for="adults">Adults (with you)</label>
-          <div class="stepper">
-            <button type="button" class="step" data-step="-1" aria-label="Fewer adults">&minus;</button>
-            <input type="number" id="adults" name="adults" min="1" max="10" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
-            <button type="button" class="step" data-step="1" aria-label="More adults">+</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="kids">Kids</label>
-          <div class="stepper">
-            <button type="button" class="step" data-step="-1" aria-label="Fewer kids">&minus;</button>
-            <input type="number" id="kids" name="kids" min="0" max="10" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
-            <button type="button" class="step" data-step="1" aria-label="More kids">+</button>
-          </div>
-        </div>
-        <label class="field">Coming with (optional)
-          <input type="text" name="plusOne" value="<%= form.plusOne %>" class="<%= errors.plusOne ? "bad" : "" %>">
-        </label>
+<% } else { %>
+  <div class="rsvp">
+    <section class="rsvp-card night">
+      <p class="cap kicker"><span lang="kk">Шақыру</span> · Invitation</p>
+      <div class="arch" aria-hidden="true"></div>
+      <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
+      <p class="muted">You are warmly invited to</p>
+      <h1><%= guest.toi.title %></h1>
+      <p class="cap rsvp-type"><%= guest.toi.type %></p>
+      <div class="date-block">
+        <p><span class="cap muted"><%= date.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }) %></span>
+          <%= date.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" }) %></p>
+        <p class="day"><%= date.getUTCDate() %></p>
+        <p><span class="cap muted">Year</span><%= date.getUTCFullYear() %></p>
       </div>
+      <p class="hall"><%= guest.toi.hall %></p>
+      <p class="muted">Hosted by <%= guest.toi.host %></p>
+    </section>
 
-      <label class="field">Comment (optional)
-        <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
-      </label>
+    <section class="rsvp-answer">
+      <p class="cap kicker">Your answer</p>
+      <h2>Will you join us?</h2>
 
-      <button type="submit" class="btn">Save my answer</button>
-    </form>
-  <% } %>
-</section>
+      <%- include("../partials/errors") %>
 
-<%- include("../partials/footer") %>
+      <%# novalidate: otherwise a wrong number in a hidden field silently blocks the button. The server checks everything. %>
+      <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form" novalidate>
+        <fieldset class="field">
+          <legend class="visually-hidden">Will you come?</legend>
+          <div class="choices">
+            <label class="chip choice choice-yes">
+              <input type="radio" name="status" value="coming" <%= form.status !== "declined" ? "checked" : "" %>>
+              <span>Yes, I will come</span>
+            </label>
+            <label class="chip choice choice-no">
+              <input type="radio" name="status" value="declined" <%= form.status === "declined" ? "checked" : "" %>>
+              <span>Sorry, I can't come</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="coming-only form">
+          <div class="steppers">
+            <div class="field">
+              <label for="adults">Adults (with you)</label>
+              <div class="stepper">
+                <button type="button" class="step" data-step="-1" aria-label="Fewer adults">&minus;</button>
+                <input type="number" id="adults" name="adults" min="1" max="10" inputmode="numeric" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
+                <button type="button" class="step" data-step="1" aria-label="More adults">+</button>
+              </div>
+              <% if (errors.adults) { %><span class="field-error"><%= errors.adults %></span><% } %>
+            </div>
+            <div class="field">
+              <label for="kids">Kids</label>
+              <div class="stepper">
+                <button type="button" class="step" data-step="-1" aria-label="Fewer kids">&minus;</button>
+                <input type="number" id="kids" name="kids" min="0" max="10" inputmode="numeric" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
+                <button type="button" class="step" data-step="1" aria-label="More kids">+</button>
+              </div>
+              <% if (errors.kids) { %><span class="field-error"><%= errors.kids %></span><% } %>
+            </div>
+          </div>
+          <label class="field">Coming with (optional)
+            <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with my husband and son" class="<%= errors.plusOne ? "bad" : "" %>">
+            <% if (errors.plusOne) { %><span class="field-error"><%= errors.plusOne %></span><% } %>
+          </label>
+        </div>
+
+        <label class="field">Comment (optional)
+          <textarea name="comment" rows="2" placeholder="A wish for the family, or why you can't come" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
+          <% if (errors.comment) { %><span class="field-error"><%= errors.comment %></span><% } %>
+        </label>
+
+        <button type="submit" class="btn btn-save">Save my answer</button>
+        <p class="muted small">Plans change — you can update your answer here any time before the toi.</p>
+      </form>
+    </section>
+  </div>
+<% } %>
+
+<%- include("../partials/footer", { bare: true }) %>

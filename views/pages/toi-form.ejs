@@ -1,39 +1,60 @@
 <%- include("../partials/header") %>
 
-<h1><%= title %></h1>
+<div class="split">
+  <section class="night split-intro">
+    <p class="cap kicker"><%= toiId ? "Change the details" : "Step 1 of 2" %></p>
+    <h1><%= title %></h1>
+    <p class="muted">The main details of the celebration. Guests and their personal invitations come next.</p>
+  </section>
 
-<%- include("../partials/errors") %>
+  <section class="split-body">
+    <%- include("../partials/errors") %>
 
-<form action="<%= toiId ? "/tois/" + toiId + "?_method=PUT" : "/tois" %>" method="POST" class="form">
-  <label class="field">Title
-    <input type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding" class="<%= errors.title ? "bad" : "" %>">
-  </label>
+    <%# novalidate: the server checks the fields and shows all messages together. %>
+    <form action="<%= toiId ? "/tois/" + toiId + "?_method=PUT" : "/tois" %>" method="POST" class="form" novalidate>
+      <label class="field">Title
+        <input type="text" name="title" value="<%= form.title %>" placeholder="Aruzhan &amp; Daniyar wedding" class="<%= errors.title ? "bad" : "" %>">
+        <% if (errors.title) { %><span class="field-error"><%= errors.title %></span><% } %>
+      </label>
 
-  <fieldset class="field">
-    <legend>Type of toi</legend>
-    <% types.forEach((type) => { %>
-      <label><input type="radio" name="type" value="<%= type %>" <%= form.type === type ? "checked" : "" %>> <%= type %></label>
-    <% }) %>
-  </fieldset>
+      <fieldset class="field">
+        <legend>Type of toi</legend>
+        <div class="chips">
+          <% types.forEach((type) => { %>
+            <label class="chip"><input type="radio" name="type" value="<%= type %>" <%= form.type === type ? "checked" : "" %>><span><%= type %></span></label>
+          <% }) %>
+        </div>
+        <% if (errors.type) { %><span class="field-error"><%= errors.type %></span><% } %>
+      </fieldset>
 
-  <label class="field">Date
-    <input type="date" name="date" value="<%= form.date %>" class="<%= errors.date ? "bad" : "" %>">
-  </label>
+      <div class="form-row">
+        <label class="field">Date
+          <input type="date" name="date" value="<%= form.date %>" class="<%= errors.date ? "bad" : "" %>">
+          <% if (errors.date) { %><span class="field-error"><%= errors.date %></span><% } %>
+        </label>
+        <label class="field">Budget, ₸
+          <input type="number" name="budget" value="<%= form.budget %>" placeholder="5000000" inputmode="numeric" class="<%= errors.budget ? "bad" : "" %>">
+          <% if (errors.budget) { %><span class="field-error"><%= errors.budget %></span><% } %>
+        </label>
+      </div>
 
-  <label class="field">Budget, ₸
-    <input type="number" name="budget" value="<%= form.budget %>" placeholder="5000000" class="<%= errors.budget ? "bad" : "" %>">
-  </label>
+      <div class="form-row">
+        <label class="field">Hall
+          <input type="text" name="hall" value="<%= form.hall %>" placeholder="Aq Saray Hall" class="<%= errors.hall ? "bad" : "" %>">
+          <% if (errors.hall) { %><span class="field-error"><%= errors.hall %></span><% } %>
+        </label>
+        <label class="field">Host
+          <input type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi" class="<%= errors.host ? "bad" : "" %>">
+          <% if (errors.host) { %><span class="field-error"><%= errors.host %></span><% } %>
+        </label>
+      </div>
 
-  <label class="field">Hall
-    <input type="text" name="hall" value="<%= form.hall %>" placeholder="Aq Saray Hall" class="<%= errors.hall ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Host
-    <input type="text" name="host" value="<%= form.host %>" placeholder="Who organizes the toi" class="<%= errors.host ? "bad" : "" %>">
-  </label>
-
-  <button type="submit" class="btn"><%= toiId ? "Save changes" : "Create toi" %></button>
-  <a href="<%= toiId ? "/tois/" + toiId : "/tois" %>">Cancel</a>
-</form>
+      <div class="form-actions">
+        <button type="submit" class="btn"><%= toiId ? "Save changes" : "Create toi" %></button>
+        <a href="<%= toiId ? "/tois/" + toiId : "/tois" %>" class="text-link">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
 
 <%- include("../partials/footer") %>

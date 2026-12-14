@@ -1,15 +1,24 @@
 <%- include("../partials/header") %>
 
-<section class="error-page">
-  <p class="error-code"><%= status %></p>
-  <% if (status === 404) { %>
-    <h1>This page got lost on the way to the toi</h1>
-    <p>The page or record does not exist. Maybe the toi was deleted, or the link has a typo.</p>
-  <% } else { %>
-    <h1>The kazan boiled over</h1>
-    <p>Something went wrong on our side. Please try again in a minute.</p>
-  <% } %>
-  <a href="/tois" class="btn">Back to all tois</a>
+<section class="night error-page">
+  <div class="wrap">
+    <p class="cap kicker">Error <%= status %></p>
+    <p class="error-code" aria-hidden="true"><%= status %></p>
+    <% if (status === 404) { %>
+      <h1>This page got lost on the way to the toi</h1>
+      <p class="muted">The page or record does not exist. Maybe the toi was deleted, or the link has a typo.</p>
+    <% } else { %>
+      <h1>The kazan boiled over</h1>
+      <p class="muted">Something went wrong on our side. Please try again in a minute.</p>
+    <% } %>
+    <div class="form-actions">
+      <a href="/tois" class="btn btn-gold">Back to all tois</a>
+      <% if (status !== 404) { %>
+        <%# An empty href opens the same address again. %>
+        <a href="" class="btn btn-line">Try again</a>
+      <% } %>
+    </div>
+  </div>
 </section>
 
 <%- include("../partials/footer") %>

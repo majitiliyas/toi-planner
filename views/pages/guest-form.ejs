@@ -1,46 +1,67 @@
 <%- include("../partials/header") %>
+<% const statusNames = { coming: "Coming", declined: "Declined", invited: "Invited" }; %>
 
-<a href="/tois/<%= toi._id %>">&larr; <%= toi.title %></a>
-<h1><%= title %></h1>
+<div class="split">
+  <section class="night split-intro">
+    <a href="/tois/<%= toi._id %>" class="text-link">&larr; <%= toi.title %></a>
+    <h1><%= title %></h1>
+    <p class="muted">Every guest gets a personal link to answer the invitation.</p>
+  </section>
 
-<%- include("../partials/errors") %>
+  <section class="split-body">
+    <%- include("../partials/errors") %>
 
-<form action="<%= guestId ? "/guests/" + guestId + "?_method=PUT" : "/guests" %>" method="POST" class="form">
-  <input type="hidden" name="toi" value="<%= toi._id %>">
+    <form action="<%= guestId ? "/guests/" + guestId + "?_method=PUT" : "/guests" %>" method="POST" class="form" novalidate>
+      <input type="hidden" name="toi" value="<%= toi._id %>">
 
-  <label class="field">Name
-    <input type="text" name="name" value="<%= form.name %>" placeholder="Aigerim Nurlanovna" class="<%= errors.name ? "bad" : "" %>">
-  </label>
+      <div class="form-row">
+        <label class="field">Name
+          <input type="text" name="name" value="<%= form.name %>" placeholder="Aigerim Nurlanovna" class="<%= errors.name ? "bad" : "" %>">
+          <% if (errors.name) { %><span class="field-error"><%= errors.name %></span><% } %>
+        </label>
+        <label class="field">Phone (optional)
+          <input type="tel" name="phone" value="<%= form.phone %>" placeholder="+77011234567" class="<%= errors.phone ? "bad" : "" %>">
+          <% if (errors.phone) { %><span class="field-error"><%= errors.phone %></span><% } %>
+        </label>
+      </div>
 
-  <label class="field">Phone (optional)
-    <input type="tel" name="phone" value="<%= form.phone %>" placeholder="+77011234567" class="<%= errors.phone ? "bad" : "" %>">
-  </label>
+      <fieldset class="field">
+        <legend>Status</legend>
+        <div class="chips">
+          <% statuses.forEach((status) => { %>
+            <label class="chip"><input type="radio" name="status" value="<%= status %>" <%= form.status === status ? "checked" : "" %>><span><%= statusNames[status] %></span></label>
+          <% }) %>
+        </div>
+        <% if (errors.status) { %><span class="field-error"><%= errors.status %></span><% } %>
+      </fieldset>
 
-  <fieldset class="field">
-    <legend>Status</legend>
-    <% statuses.forEach((status) => { %>
-      <label><input type="radio" name="status" value="<%= status %>" <%= form.status === status ? "checked" : "" %>> <%= status %></label>
-    <% }) %>
-  </fieldset>
+      <div class="form-row">
+        <label class="field">Adults
+          <input type="number" name="adults" value="<%= form.adults %>" inputmode="numeric" class="<%= errors.adults ? "bad" : "" %>">
+          <% if (errors.adults) { %><span class="field-error"><%= errors.adults %></span><% } %>
+        </label>
+        <label class="field">Kids
+          <input type="number" name="kids" value="<%= form.kids %>" inputmode="numeric" class="<%= errors.kids ? "bad" : "" %>">
+          <% if (errors.kids) { %><span class="field-error"><%= errors.kids %></span><% } %>
+        </label>
+      </div>
 
-  <label class="field">Adults
-    <input type="number" name="adults" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
-  </label>
+      <label class="field">Coming with (optional)
+        <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and two kids" class="<%= errors.plusOne ? "bad" : "" %>">
+        <% if (errors.plusOne) { %><span class="field-error"><%= errors.plusOne %></span><% } %>
+      </label>
 
-  <label class="field">Kids
-    <input type="number" name="kids" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
-  </label>
+      <label class="field">Comment (optional)
+        <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
+        <% if (errors.comment) { %><span class="field-error"><%= errors.comment %></span><% } %>
+      </label>
 
-  <label class="field">Coming with (optional)
-    <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and two kids" class="<%= errors.plusOne ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Comment (optional)
-    <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
-  </label>
-
-  <button type="submit" class="btn"><%= guestId ? "Save changes" : "Add guest" %></button>
-  <a href="<%= guestId ? "/guests/" + guestId : "/tois/" + toi._id %>">Cancel</a>
-</form>
+      <div class="form-actions">
+        <button type="submit" class="btn"><%= guestId ? "Save changes" : "Add guest" %></button>
+        <a href="<%= guestId ? "/guests/" + guestId : "/tois/" + toi._id %>" class="text-link">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
 
 <%- include("../partials/footer") %>

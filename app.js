@@ -7,6 +7,7 @@ import { connectDatabase } from "./config/db.js";
 import toiRoutes from "./routes/toi.routes.js";
 import guestRoutes from "./routes/guest.routes.js";
 import giftRoutes from "./routes/gift.routes.js";
+import rsvpRoutes from "./routes/rsvp.routes.js";
 import { formatDate, formatMoney, isPassed } from "./helpers/format.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
@@ -37,6 +38,7 @@ app.get("/", (req, res) => {
 app.use("/tois", toiRoutes);
 app.use("/guests", guestRoutes);
 app.use("/gifts", giftRoutes);
+app.use("/rsvp", rsvpRoutes);
 
 // These two must stay last: they run only when no route above answered.
 app.use(notFound);

@@ -84,3 +84,9 @@ body {
   padding: 10px 0;
   border-top: 1px solid #d9cdb6;
 }
+
+.success {
+  padding: 14px 18px;
+  color: #1d4d2b;
+  background: #e0f0e2;
+}

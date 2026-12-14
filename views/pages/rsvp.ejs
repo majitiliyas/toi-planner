@@ -1,0 +1,50 @@
+<%- include("../partials/header") %>
+
+<section>
+  <p>Құрметті <%= guest.name %>!</p>
+  <p>You are warmly invited to</p>
+  <h1><%= guest.toi.title %></h1>
+  <dl>
+    <dt>Date</dt><dd><%= formatDate(guest.toi.date) %></dd>
+    <dt>Place</dt><dd><%= guest.toi.hall %></dd>
+    <dt>Hosted by</dt><dd><%= guest.toi.host %></dd>
+  </dl>
+
+  <% if (isPassed(guest.toi.date)) { %>
+    <p>This toi has already passed. Thank you for being with us!</p>
+  <% } else { %>
+    <% if (saved) { %>
+      <p class="success">Рақмет! Your answer is saved. You can change it here any time before the toi.</p>
+    <% } %>
+
+    <%- include("../partials/errors") %>
+
+    <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form">
+      <fieldset class="field">
+        <legend>Your answer</legend>
+        <label><input type="radio" name="status" value="coming" <%= form.status !== "declined" ? "checked" : "" %>> I will come</label>
+        <label><input type="radio" name="status" value="declined" <%= form.status === "declined" ? "checked" : "" %>> I can't come</label>
+      </fieldset>
+
+      <div class="coming-only form">
+        <label class="field">Adults (with you)
+          <input type="number" name="adults" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
+        </label>
+        <label class="field">Kids
+          <input type="number" name="kids" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
+        </label>
+        <label class="field">Coming with (optional)
+          <input type="text" name="plusOne" value="<%= form.plusOne %>" class="<%= errors.plusOne ? "bad" : "" %>">
+        </label>
+      </div>
+
+      <label class="field">Comment (optional)
+        <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
+      </label>
+
+      <button type="submit" class="btn">Save my answer</button>
+    </form>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

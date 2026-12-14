@@ -1,10 +1,13 @@
 <% if (Object.keys(errors).length > 0) { %>
   <div class="error-box" role="alert">
-    <b>Please fix before saving:</b>
-    <ul>
-      <% Object.values(errors).forEach((message) => { %>
-        <li><%= message %></li>
-      <% }) %>
-    </ul>
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
+    <div>
+      <b>Please fix before saving:</b>
+      <ul>
+        <% Object.values(errors).forEach((message) => { %>
+          <li><%= message %></li>
+        <% }) %>
+      </ul>
+    </div>
   </div>
 <% } %>

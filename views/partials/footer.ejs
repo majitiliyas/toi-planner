@@ -1,7 +1,12 @@
   </main>
-  <footer class="site-footer">
-    <p>Toi Planner · Iliyas Yelubay &amp; Arman Ospanov · Web Development II</p>
-  </footer>
+  <% if (!locals.bare) { %>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="footer-logo">Toi <i>Planner</i></p>
+        <p class="footer-line">Toi Planner · Iliyas Yelubay &amp; Arman Ospanov · Web Development II</p>
+      </div>
+    </footer>
+  <% } %>
   <script src="/js/main.js"></script>
 </body>
 </html>

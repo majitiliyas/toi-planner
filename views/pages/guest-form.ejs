@@ -1,46 +1,86 @@
 <%- include("../partials/header") %>
+<% const statusNames = { coming: "Coming", declined: "Declined", invited: "Invited" }; %>
 
-<a href="/tois/<%= toi._id %>">&larr; <%= toi.title %></a>
-<h1><%= title %></h1>
+<div class="main">
+  <a class="back" href="/tois/<%= toi._id %>"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><%= toi.title %></a>
+  <div class="fhead">
+    <h1><%= title %></h1>
+    <p class="kzs2"><span lang="kk">Қонақ</span> · <%= toi.title %></p>
+  </div>
 
-<%- include("../partials/errors") %>
+  <div class="fgrid">
+    <%# novalidate: the server checks the fields and shows all messages together. %>
+    <form class="fcard rise" action="<%= guestId ? "/guests/" + guestId + "?_method=PUT" : "/guests" %>" method="POST" novalidate>
+      <span class="tc-crn"><%- include("../partials/corner") %></span>
+      <input type="hidden" name="toi" value="<%= toi._id %>">
+      <%- include("../partials/errors") %>
 
-<form action="<%= guestId ? "/guests/" + guestId + "?_method=PUT" : "/guests" %>" method="POST" class="form">
-  <input type="hidden" name="toi" value="<%= toi._id %>">
+      <div class="fields">
+        <label class="f full <%= errors.name ? "err" : "" %>">
+          <span class="fl">Name</span>
+          <input class="inp" type="text" name="name" value="<%= form.name %>" placeholder="Aigerim Nurlanovna">
+          <%- include("../partials/msg", { text: errors.name }) %>
+        </label>
+        <label class="f <%= errors.phone ? "err" : "" %>">
+          <span class="fl">Phone <em>optional</em></span>
+          <input class="inp" type="tel" name="phone" value="<%= form.phone %>" placeholder="+77011234567">
+          <%- include("../partials/msg", { text: errors.phone }) %>
+        </label>
+        <label class="f <%= errors.status ? "err" : "" %>">
+          <span class="fl">Status</span>
+          <select class="inp" name="status">
+            <% statuses.forEach((status) => { %>
+              <option value="<%= status %>" <%= form.status === status ? "selected" : "" %>><%= statusNames[status] %></option>
+            <% }) %>
+          </select>
+          <%- include("../partials/msg", { text: errors.status }) %>
+        </label>
+        <div class="f <%= errors.adults ? "err" : "" %>">
+          <label class="fl" for="adults">Adults</label>
+          <div class="step">
+            <button type="button" data-step="-1" aria-label="Fewer adults"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input class="inp" type="number" id="adults" name="adults" min="1" max="10" inputmode="numeric" value="<%= form.adults %>">
+            <button type="button" data-step="1" aria-label="More adults"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <%- include("../partials/msg", { text: errors.adults }) %>
+        </div>
+        <div class="f <%= errors.kids ? "err" : "" %>">
+          <label class="fl" for="kids">Kids</label>
+          <div class="step">
+            <button type="button" data-step="-1" aria-label="Fewer kids"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input class="inp" type="number" id="kids" name="kids" min="0" max="10" inputmode="numeric" value="<%= form.kids %>">
+            <button type="button" data-step="1" aria-label="More kids"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <%- include("../partials/msg", { text: errors.kids }) %>
+        </div>
+        <label class="f full <%= errors.plusOne ? "err" : "" %>">
+          <span class="fl">Coming with <em>optional</em></span>
+          <input class="inp" type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and two kids">
+          <%- include("../partials/msg", { text: errors.plusOne }) %>
+        </label>
+        <label class="f full <%= errors.comment ? "err" : "" %>">
+          <span class="fl">Comment <em>optional</em></span>
+          <textarea class="inp" name="comment" rows="3"><%= form.comment %></textarea>
+          <%- include("../partials/msg", { text: errors.comment }) %>
+        </label>
+      </div>
 
-  <label class="field">Name
-    <input type="text" name="name" value="<%= form.name %>" placeholder="Aigerim Nurlanovna" class="<%= errors.name ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Phone (optional)
-    <input type="tel" name="phone" value="<%= form.phone %>" placeholder="+77011234567" class="<%= errors.phone ? "bad" : "" %>">
-  </label>
-
-  <fieldset class="field">
-    <legend>Status</legend>
-    <% statuses.forEach((status) => { %>
-      <label><input type="radio" name="status" value="<%= status %>" <%= form.status === status ? "checked" : "" %>> <%= status %></label>
-    <% }) %>
-  </fieldset>
-
-  <label class="field">Adults
-    <input type="number" name="adults" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Kids
-    <input type="number" name="kids" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Coming with (optional)
-    <input type="text" name="plusOne" value="<%= form.plusOne %>" placeholder="with husband and two kids" class="<%= errors.plusOne ? "bad" : "" %>">
-  </label>
-
-  <label class="field">Comment (optional)
-    <textarea name="comment" rows="3" class="<%= errors.comment ? "bad" : "" %>"><%= form.comment %></textarea>
-  </label>
-
-  <button type="submit" class="btn"><%= guestId ? "Save changes" : "Add guest" %></button>
-  <a href="<%= guestId ? "/guests/" + guestId : "/tois/" + toi._id %>">Cancel</a>
-</form>
+      <div class="factions">
+        <button type="submit" class="btn btn-gold"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><%= guestId ? "Save changes" : "Add guest" %></button>
+        <a class="btn btn-ghost" href="<%= guestId ? "/guests/" + guestId : "/tois/" + toi._id %>">Cancel</a>
+      </div>
+    </form>
+    <aside class="fside">
+      <div class="tip">
+        <h2>Their own link</h2>
+        <ol>
+          <li>Save the guest.</li>
+          <li>Copy the personal link on their page.</li>
+          <li>They answer without any password and can change it until the toi.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</div>
 
 <%- include("../partials/footer") %>

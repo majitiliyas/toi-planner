@@ -1,0 +1,15 @@
+<%# Shanyrak with rays. "rays" is how many rays to draw, "cls" is an extra CSS class. %>
+<svg class="shan <%= cls %>" viewBox="-100 -100 200 200" aria-hidden="true">
+  <g class="rays" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <% for (let i = 0; i < rays; i++) { %>
+      <%# The rays go around a circle, every second one is shorter. %>
+      <% const angle = i * 2 * Math.PI / rays; const end = i % 2 ? 82 : 96; %>
+      <line x1="<%= (47 * Math.cos(angle)).toFixed(1) %>" y1="<%= (47 * Math.sin(angle)).toFixed(1) %>" x2="<%= (end * Math.cos(angle)).toFixed(1) %>" y2="<%= (end * Math.sin(angle)).toFixed(1) %>"/>
+    <% } %>
+  </g>
+  <g fill="none" stroke="currentColor">
+    <circle r="43" stroke-width="4.5"/>
+    <circle r="36" stroke-width="1.5"/>
+    <path stroke-width="3" d="M-12-34V34M0-36V36M12-34V34M-34-12H34M-36 0H36M-34 12H34"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 <% if (Object.keys(errors).length > 0) { %>
-  <div class="error-box" role="alert">
-    <b>Please fix before saving:</b>
+  <div class="errsum" role="alert">
+    <h3><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Please fix before saving</h3>
     <ul>
       <% Object.values(errors).forEach((message) => { %>
         <li><%= message %></li>

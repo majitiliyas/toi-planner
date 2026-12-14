@@ -1,48 +1,102 @@
 <%- include("../partials/header") %>
 
-<h1>Your tois <small><%= total %></small></h1>
+<section class="hero">
+  <div class="hero-in">
+    <div class="rise">
+      <p class="kz"><span lang="kk">Сәлем!</span> Welcome back</p>
+      <h1>All tois</h1>
+      <p><%= total %> <%= total === 1 ? "toi" : "tois" %> <%= q || type ? "found" : "on your list" %>. Open one to see who is coming.</p>
+    </div>
+    <%- include("../partials/shanyrak", { rays: 48, cls: "shan-big" }) %>
+  </div>
+</section>
 
-<form action="/tois" method="GET" class="filters">
-  <input type="text" name="q" value="<%= q %>" placeholder="Search by title or hall">
-  <select name="type">
-    <option value="">All types</option>
-    <% types.forEach((t) => { %>
-      <option value="<%= t %>" <%= type === t ? "selected" : "" %>><%= t %></option>
-    <% }) %>
-  </select>
-  <select name="sort">
-    <option value="date_asc" <%= sort === "date_asc" ? "selected" : "" %>>Date: soonest first</option>
-    <option value="date_desc" <%= sort === "date_desc" ? "selected" : "" %>>Date: latest first</option>
-    <option value="budget_desc" <%= sort === "budget_desc" ? "selected" : "" %>>Budget: high to low</option>
-    <option value="budget_asc" <%= sort === "budget_asc" ? "selected" : "" %>>Budget: low to high</option>
-  </select>
-  <button type="submit" class="btn">Apply</button>
-  <a href="/tois">Reset</a>
-</form>
+<div class="main">
+  <form class="filters rise" style="--i:1" action="/tois" method="GET">
+    <label class="f fq">
+      <span class="fl">Search</span>
+      <span class="inp-ic">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="inp" type="text" name="q" value="<%= q %>" placeholder="Title or hall">
+      </span>
+    </label>
+    <label class="f">
+      <span class="fl">Type</span>
+      <select class="inp" name="type">
+        <option value="">All types</option>
+        <% types.forEach((t) => { %>
+          <option value="<%= t %>" <%= type === t ? "selected" : "" %>><%= t %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label class="f">
+      <span class="fl">Sort</span>
+      <select class="inp" name="sort">
+        <option value="date_asc" <%= sort === "date_asc" ? "selected" : "" %>>Date: soonest first</option>
+        <option value="date_desc" <%= sort === "date_desc" ? "selected" : "" %>>Date: latest first</option>
+        <option value="budget_desc" <%= sort === "budget_desc" ? "selected" : "" %>>Budget: high to low</option>
+        <option value="budget_asc" <%= sort === "budget_asc" ? "selected" : "" %>>Budget: low to high</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-gold">Apply</button>
+    <a class="btn btn-ghost" href="/tois">Reset</a>
+  </form>
 
-<% if (tois.length === 0) { %>
-  <section class="empty">
-    <h2>No tois found</h2>
-    <p>Try another word, or plan a new toi.</p>
-    <a href="/tois/new" class="btn">+ New toi</a>
-  </section>
-<% } else { %>
-  <% tois.forEach((toi) => { %>
-    <a href="/tois/<%= toi._id %>" class="toi-row">
-      <span><%= toi.type %><%= isPassed(toi.date) ? " · Passed" : "" %></span>
-      <h2><%= toi.title %></h2>
-      <p><%= formatDate(toi.date) %> · <%= toi.hall %> · <%= formatMoney(toi.budget) %></p>
-    </a>
-  <% }) %>
+  <% if (tois.length === 0) { %>
+    <p class="rescount"><span>0 tois</span></p>
+    <div class="empty rise" style="--i:2">
+      <%- include("../partials/shanyrak", { rays: 36, cls: "" }) %>
+      <h2>No tois found</h2>
+      <p>Try another word, choose all types, or start a new toi.</p>
+      <div class="row">
+        <a class="btn btn-line" href="/tois">Reset filters</a>
+        <a class="btn btn-gold" href="/tois/new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New toi</a>
+      </div>
+    </div>
+  <% } else { %>
+    <%# 6 is PAGE_SIZE of the toi controller. %>
+    <p class="rescount">
+      <span><%= total %> <%= total === 1 ? "toi" : "tois" %></span>
+      <span>Showing <%= (page - 1) * 6 + 1 %>–<%= (page - 1) * 6 + tois.length %></span>
+    </p>
 
-  <% if (totalPages > 1) { %>
-    <nav class="pagination" aria-label="Pages">
-      <% for (let p = 1; p <= totalPages; p++) { %>
-        <%# The link keeps the search, filter and sort of the current page. %>
-        <a href="/tois?q=<%= encodeURIComponent(q) %>&type=<%= encodeURIComponent(type) %>&sort=<%= encodeURIComponent(sort) %>&page=<%= p %>" class="<%= p === page ? "active" : "" %>"><%= p %></a>
-      <% } %>
-    </nav>
+    <div class="tgrid">
+      <% tois.forEach((toi, index) => { %>
+        <article class="tcard rise <%= isPassed(toi.date) ? "passed" : "" %>" style="--i:<%= index + 2 %>">
+          <span class="tc-crn"><%- include("../partials/corner") %></span>
+          <div class="tc-top">
+            <%- include("../partials/badge", { kind: toi.type }) %>
+            <span class="tag <%= isPassed(toi.date) ? "past" : "up" %>"><%= isPassed(toi.date) ? "Passed" : "Upcoming" %></span>
+          </div>
+          <p class="kz"><%- include("../partials/kz", { kind: toi.type }) %></p>
+          <%# The link of the title covers the whole card. %>
+          <h2><a href="/tois/<%= toi._id %>"><%= toi.title %></a></h2>
+          <ul class="meta">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><%= formatDate(toi.date) %></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><%= toi.hall %></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><%= toi.host %></li>
+          </ul>
+          <div class="tc-foot"><span class="money"><%= formatMoney(toi.budget) %></span></div>
+        </article>
+      <% }) %>
+    </div>
+
+    <% if (totalPages > 1) { %>
+      <%# The links keep the search, filter and sort of the current page. %>
+      <% const base = "/tois?q=" + encodeURIComponent(q) + "&type=" + encodeURIComponent(type) + "&sort=" + encodeURIComponent(sort) + "&page="; %>
+      <nav class="pager" aria-label="Pages">
+        <% if (page > 1) { %>
+          <a href="<%= base + (page - 1) %>"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Prev</a>
+        <% } %>
+        <% for (let p = 1; p <= totalPages; p++) { %>
+          <a href="<%= base + p %>" <% if (p === page) { %>class="on" aria-current="page"<% } %>><%= p %></a>
+        <% } %>
+        <% if (page < totalPages) { %>
+          <a href="<%= base + (page + 1) %>">Next<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <% } %>
+      </nav>
+    <% } %>
   <% } %>
-<% } %>
+</div>
 
 <%- include("../partials/footer") %>

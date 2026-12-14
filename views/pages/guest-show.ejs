@@ -1,53 +1,102 @@
 <%- include("../partials/header") %>
+<% const statusNames = { coming: "Coming", declined: "Declined", invited: "Invited · no answer" }; %>
 
-<a href="/tois/<%= guest.toi._id %>">&larr; <%= guest.toi.title %></a>
+<div class="main">
+  <p class="crumb2"><a href="/tois">All tois</a> / <a href="/tois/<%= guest.toi._id %>"><%= guest.toi.title %></a> / <%= guest.name %></p>
 
-<section>
-  <p><%= guest.status %></p>
-  <h1><%= guest.name %></h1>
-  <dl>
-    <dt>Phone</dt><dd><%= guest.phone || "–" %></dd>
-    <dt>Adults</dt><dd><%= guest.adults %></dd>
-    <dt>Kids</dt><dd><%= guest.kids %></dd>
-    <dt>Coming with</dt><dd><%= guest.plusOne || "–" %></dd>
-    <dt>Comment</dt><dd><%= guest.comment || "–" %></dd>
-  </dl>
-  <p>Personal link: <a href="/rsvp/<%= guest.code %>" target="_blank">/rsvp/<%= guest.code %></a>
-    <button type="button" class="btn copy-link" data-link="/rsvp/<%= guest.code %>">Copy link</button>
-  </p>
-  <a href="/guests/<%= guest._id %>/edit" class="btn">Edit guest</a>
-  <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest and their gifts?');">
-    <button type="submit" class="btn btn-danger">Delete guest</button>
-  </form>
-</section>
-
-<section>
-  <h2>Gifts <small><%= gifts.length %></small></h2>
-  <% if (gifts.length === 0) { %>
-    <p>No gifts from this guest yet.</p>
-  <% } else { %>
-    <% gifts.forEach((gift) => { %>
-      <form action="/gifts/<%= gift._id %>?_method=DELETE" method="POST" class="gift-row" onsubmit="return confirm('Delete this gift?');">
-        <span><%= gift.item %></span>
-        <b><%= gift.value ? formatMoney(gift.value) : "–" %></b>
-        <a href="/gifts/<%= gift._id %>/edit">Edit</a>
-        <button type="submit" class="btn btn-danger">Delete</button>
+  <div class="ghead">
+    <div class="rise">
+      <span class="pill <%= guest.status %>"><i class="dot"></i><%= statusNames[guest.status] %></span>
+      <h1><%= guest.name %></h1>
+      <p class="gsub">Guest of <a href="/tois/<%= guest.toi._id %>"><%= guest.toi.title %></a> · added <%= formatDate(guest.createdAt) %></p>
+    </div>
+    <div class="gact">
+      <a class="btn btn-line" href="/guests/<%= guest._id %>/edit"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Edit guest</a>
+      <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST"
+        data-confirm-title="Delete this guest?"
+        data-confirm-text="<%= guest.name %> and their gifts will be removed from this toi. This cannot be undone."
+        data-confirm-button="Delete guest">
+        <button type="submit" class="btn btn-danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Delete guest</button>
       </form>
-    <% }) %>
+    </div>
+  </div>
+
+  <div class="ggrid">
+    <section class="pcard rise" style="--i:1">
+      <h2>Answer</h2>
+      <dl class="facts">
+        <dt>Phone</dt><dd><%= guest.phone || "—" %></dd>
+        <% if (guest.status === "coming") { %>
+          <dt>Adults</dt><dd><%= guest.adults %></dd>
+          <dt>Kids</dt><dd><%= guest.kids %></dd>
+        <% } %>
+        <dt>Coming with</dt><dd><%= guest.plusOne || "—" %></dd>
+        <dt>Comment</dt><dd><%= guest.comment || "—" %></dd>
+        <dt>Last change</dt><dd><%= formatDate(guest.updatedAt) %></dd>
+      </dl>
+    </section>
+
+    <section class="invite rise" style="--i:2">
+      <%- include("../partials/shanyrak", { rays: 36, cls: "inv-shan" }) %>
+      <p class="kz" lang="kk">Жеке шақыру</p>
+      <h2>Personal invitation link</h2>
+      <p>Send it in WhatsApp. The guest answers without signing in and can change the answer until the toi day.</p>
+      <div class="code"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span>/rsvp/<%= guest.code %></span></div>
+      <div class="inv-act">
+        <button type="button" class="btn btn-gold copy-link" data-link="/rsvp/<%= guest.code %>"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy link</button>
+        <a class="btn btn-night" href="/rsvp/<%= guest.code %>" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Open invitation</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="sh">
+    <div>
+      <h2>Gifts</h2>
+      <p class="kzs2"><span lang="kk">Сыйлықтар</span> · from <%= guest.name %></p>
+    </div>
+  </div>
+
+  <% if (gifts.length === 0) { %>
+    <p class="muted">No gifts from this guest yet.</p>
+  <% } else { %>
+    <div class="gifts">
+      <% gifts.forEach((gift) => { %>
+        <div class="gift own">
+          <i class="gi"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></i>
+          <div><b><%= gift.item %></b></div>
+          <span class="val"><%= gift.value ? formatMoney(gift.value) : "—" %></span>
+          <span class="gbtns">
+            <a class="ibtn" href="/gifts/<%= gift._id %>/edit" aria-label="Edit <%= gift.item %>"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>
+            <form action="/gifts/<%= gift._id %>?_method=DELETE" method="POST"
+              data-confirm-title="Delete this gift?"
+              data-confirm-text="<%= gift.item %> will be removed. This cannot be undone."
+              data-confirm-button="Delete gift">
+              <button type="submit" class="ibtn del" aria-label="Delete <%= gift.item %>"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+            </form>
+          </span>
+        </div>
+      <% }) %>
+    </div>
   <% } %>
 
-  <h3>Add a gift</h3>
-  <%- include("../partials/errors") %>
-  <form action="/gifts" method="POST" class="form">
+  <form class="gform pcard" action="/gifts" method="POST" novalidate>
+    <h3>Add a gift</h3>
+    <%- include("../partials/errors") %>
     <input type="hidden" name="guest" value="<%= guest._id %>">
-    <label class="field">Gift
-      <input type="text" name="item" value="<%= form.item %>" placeholder="Carpet, dombra" class="<%= errors.item ? "bad" : "" %>">
-    </label>
-    <label class="field">Value, ₸ (optional)
-      <input type="number" name="value" value="<%= form.value %>" placeholder="50000" class="<%= errors.value ? "bad" : "" %>">
-    </label>
-    <button type="submit" class="btn">Add gift</button>
+    <div class="grow">
+      <label class="f <%= errors.item ? "err" : "" %>">
+        <span class="fl">Gift name</span>
+        <input class="inp" type="text" name="item" value="<%= form.item %>" placeholder="Carpet, dombra">
+        <%- include("../partials/msg", { text: errors.item }) %>
+      </label>
+      <label class="f <%= errors.value ? "err" : "" %>">
+        <span class="fl">Value, ₸ <em>optional</em></span>
+        <input class="inp" type="number" name="value" value="<%= form.value %>" placeholder="50000" inputmode="numeric">
+        <%- include("../partials/msg", { text: errors.value }) %>
+      </label>
+      <button type="submit" class="btn btn-gold"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Add gift</button>
+    </div>
   </form>
-</section>
+</div>
 
 <%- include("../partials/footer") %>

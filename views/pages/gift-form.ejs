@@ -1,19 +1,37 @@
 <%- include("../partials/header") %>
 
-<a href="/guests/<%= gift.guest._id %>">&larr; <%= gift.guest.name %></a>
-<h1><%= title %></h1>
+<div class="main">
+  <a class="back" href="/guests/<%= gift.guest._id %>"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><%= gift.guest.name %></a>
+  <div class="fhead">
+    <h1><%= title %></h1>
+    <p class="kzs2"><span lang="kk">Сыйлық</span> · from <%= gift.guest.name %></p>
+  </div>
 
-<%- include("../partials/errors") %>
+  <div class="fgrid">
+    <%# novalidate: the server checks the fields and shows all messages together. %>
+    <form class="fcard rise" action="/gifts/<%= gift._id %>?_method=PUT" method="POST" novalidate>
+      <span class="tc-crn"><%- include("../partials/corner") %></span>
+      <%- include("../partials/errors") %>
 
-<form action="/gifts/<%= gift._id %>?_method=PUT" method="POST" class="form">
-  <label class="field">Gift
-    <input type="text" name="item" value="<%= form.item %>" class="<%= errors.item ? "bad" : "" %>">
-  </label>
-  <label class="field">Value, ₸ (optional)
-    <input type="number" name="value" value="<%= form.value %>" class="<%= errors.value ? "bad" : "" %>">
-  </label>
-  <button type="submit" class="btn">Save changes</button>
-  <a href="/guests/<%= gift.guest._id %>">Cancel</a>
-</form>
+      <div class="fields">
+        <label class="f full <%= errors.item ? "err" : "" %>">
+          <span class="fl">Gift name</span>
+          <input class="inp" type="text" name="item" value="<%= form.item %>">
+          <%- include("../partials/msg", { text: errors.item }) %>
+        </label>
+        <label class="f full <%= errors.value ? "err" : "" %>">
+          <span class="fl">Value, ₸ <em>optional</em></span>
+          <input class="inp" type="number" name="value" value="<%= form.value %>" inputmode="numeric">
+          <%- include("../partials/msg", { text: errors.value }) %>
+        </label>
+      </div>
+
+      <div class="factions">
+        <button type="submit" class="btn btn-gold"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Save changes</button>
+        <a class="btn btn-ghost" href="/guests/<%= gift.guest._id %>">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
 
 <%- include("../partials/footer") %>

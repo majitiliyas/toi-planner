@@ -3,15 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B2A30">
   <title><%= title %> · Toi Planner</title>
+  <link rel="icon" href="/img/shanyrak.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <header class="site-header">
-    <a href="/tois" class="logo">Toi <i>Planner</i></a>
-    <nav class="nav">
-      <a href="/tois">All tois</a>
-      <a href="/tois/new" class="btn">+ New toi</a>
-    </nav>
-  </header>
-  <main class="container">
+<body class="<%= locals.bodyClass || "" %>">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <%- include("icons") %>
+  <%# The invitation of a guest has no organizer menu: rsvp.ejs passes bare: true. %>
+  <% if (!locals.bare) { %>
+    <header class="hdr">
+      <a class="logo" href="/tois">
+        <%- include("shanyrak", { rays: 24, cls: "" }) %>
+        <span>Toi Planner</span>
+      </a>
+      <nav aria-label="Main">
+        <a class="nav-a <%= title === "All tois" ? "on" : "" %>" href="/tois">All tois</a>
+        <a class="btn btn-gold btn-sm" href="/tois/new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>New toi</a>
+      </nav>
+    </header>
+  <% } %>
+  <main id="main">

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 520" width="1060" height="520" font-family="Arial, sans-serif" font-size="13">
+<rect width="1060" height="520" fill="#FFFCF5"/>
+<rect x="20" y="40" width="300" height="240" rx="8" fill="#fff" stroke="#0B2A30" stroke-width="1.5"/>
+<rect x="20" y="40" width="300" height="34" rx="8" fill="#0B2A30"/><text x="170" y="62" fill="#E7CC7A" font-weight="bold" font-size="15" text-anchor="middle">Toi (tois)</text>
+<text x="32" y="98" fill="#14272B"><tspan font-weight="bold">_id</tspan>: ObjectId, primary key</text>
+<text x="32" y="122" fill="#14272B"><tspan font-weight="bold">title</tspan>: String, required, max 100</text>
+<text x="32" y="146" fill="#14272B"><tspan font-weight="bold">type</tspan>: String, required, enum of 5</text>
+<text x="32" y="170" fill="#14272B"><tspan font-weight="bold">date</tspan>: Date, required</text>
+<text x="32" y="194" fill="#14272B"><tspan font-weight="bold">hall</tspan>: String, required, max 100</text>
+<text x="32" y="218" fill="#14272B"><tspan font-weight="bold">host</tspan>: String, required, max 60</text>
+<text x="32" y="242" fill="#14272B"><tspan font-weight="bold">budget</tspan>: Number, required, min 0</text>
+<text x="32" y="266" fill="#14272B"><tspan font-weight="bold">createdAt, updatedAt</tspan>: Date</text>
+<rect x="380" y="40" width="300" height="312" rx="8" fill="#fff" stroke="#0B2A30" stroke-width="1.5"/>
+<rect x="380" y="40" width="300" height="34" rx="8" fill="#0B2A30"/><text x="530" y="62" fill="#E7CC7A" font-weight="bold" font-size="15" text-anchor="middle">Guest (guests)</text>
+<text x="392" y="98" fill="#14272B"><tspan font-weight="bold">_id</tspan>: ObjectId, primary key</text>
+<text x="392" y="122" fill="#14272B"><tspan font-weight="bold">toi</tspan>: ObjectId, ref Toi, required</text>
+<text x="392" y="146" fill="#14272B"><tspan font-weight="bold">name</tspan>: String, required, max 60</text>
+<text x="392" y="170" fill="#14272B"><tspan font-weight="bold">phone</tspan>: String, 10-12 digits</text>
+<text x="392" y="194" fill="#14272B"><tspan font-weight="bold">status</tspan>: String, invited | coming | declined</text>
+<text x="392" y="218" fill="#14272B"><tspan font-weight="bold">adults</tspan>: Number, required, 1-10</text>
+<text x="392" y="242" fill="#14272B"><tspan font-weight="bold">kids</tspan>: Number, required, 0-10</text>
+<text x="392" y="266" fill="#14272B"><tspan font-weight="bold">plusOne</tspan>: String, max 100</text>
+<text x="392" y="290" fill="#14272B"><tspan font-weight="bold">comment</tspan>: String, max 300</text>
+<text x="392" y="314" fill="#14272B"><tspan font-weight="bold">code</tspan>: String, unique, RSVP link</text>
+<text x="392" y="338" fill="#14272B"><tspan font-weight="bold">createdAt, updatedAt</tspan>: Date</text>
+<rect x="740" y="40" width="300" height="192" rx="8" fill="#fff" stroke="#0B2A30" stroke-width="1.5"/>
+<rect x="740" y="40" width="300" height="34" rx="8" fill="#0B2A30"/><text x="890" y="62" fill="#E7CC7A" font-weight="bold" font-size="15" text-anchor="middle">Gift (gifts)</text>
+<text x="752" y="98" fill="#14272B"><tspan font-weight="bold">_id</tspan>: ObjectId, primary key</text>
+<text x="752" y="122" fill="#14272B"><tspan font-weight="bold">toi</tspan>: ObjectId, ref Toi, required</text>
+<text x="752" y="146" fill="#14272B"><tspan font-weight="bold">guest</tspan>: ObjectId, ref Guest, required</text>
+<text x="752" y="170" fill="#14272B"><tspan font-weight="bold">item</tspan>: String, required, max 100</text>
+<text x="752" y="194" fill="#14272B"><tspan font-weight="bold">value</tspan>: Number, min 0</text>
+<text x="752" y="218" fill="#14272B"><tspan font-weight="bold">createdAt, updatedAt</tspan>: Date</text>
+<path d="M320 82 H380" fill="none" stroke="#7D600A" stroke-width="2"/><text x="328" y="74" fill="#7D600A" font-weight="bold">1 : N</text>
+<path d="M680 106 H740" fill="none" stroke="#7D600A" stroke-width="2"/><text x="688" y="98" fill="#7D600A" font-weight="bold">1 : N</text>
+<path d="M170 280 V420 H890 V232" fill="none" stroke="#7D600A" stroke-width="2"/><text x="470" y="412" fill="#7D600A" font-weight="bold">1 : N  (Toi → Gift)</text>
+</svg>

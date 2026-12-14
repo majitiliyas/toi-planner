@@ -50,10 +50,14 @@ h3 {
   text-wrap: balance;
 }
 
-/* Cormorant has old-style digits, lining digits are easier to read. */
+/* Cormorant has old-style digits, lining digits are easier to read.
+   !important: every "font:" shorthand below would switch them off again. */
+* {
+  font-variant-numeric: lining-nums !important;
+}
+
 body {
   margin: 0;
-  font-variant-numeric: lining-nums;
   overflow-x: clip;
 }
 

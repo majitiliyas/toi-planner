@@ -90,3 +90,17 @@ body {
   color: #1d4d2b;
   background: #e0f0e2;
 }
+
+.stepper {
+  display: flex;
+  gap: 8px;
+}
+
+.step {
+  width: 40px;
+}
+
+/* .form sets display: grid, which would win over the "hidden" attribute. */
+.coming-only[hidden] {
+  display: none;
+}

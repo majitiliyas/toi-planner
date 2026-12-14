@@ -19,7 +19,8 @@
 
     <%- include("../partials/errors") %>
 
-    <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form">
+    <%# novalidate: otherwise a wrong number in a hidden field silently blocks the button. The server checks everything. %>
+    <form action="/rsvp/<%= guest.code %>?_method=PUT" method="POST" class="form" novalidate>
       <fieldset class="field">
         <legend>Your answer</legend>
         <label><input type="radio" name="status" value="coming" <%= form.status !== "declined" ? "checked" : "" %>> I will come</label>
@@ -27,12 +28,22 @@
       </fieldset>
 
       <div class="coming-only form">
-        <label class="field">Adults (with you)
-          <input type="number" name="adults" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
-        </label>
-        <label class="field">Kids
-          <input type="number" name="kids" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
-        </label>
+        <div class="field">
+          <label for="adults">Adults (with you)</label>
+          <div class="stepper">
+            <button type="button" class="step" data-step="-1" aria-label="Fewer adults">&minus;</button>
+            <input type="number" id="adults" name="adults" min="1" max="10" value="<%= form.adults %>" class="<%= errors.adults ? "bad" : "" %>">
+            <button type="button" class="step" data-step="1" aria-label="More adults">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="kids">Kids</label>
+          <div class="stepper">
+            <button type="button" class="step" data-step="-1" aria-label="Fewer kids">&minus;</button>
+            <input type="number" id="kids" name="kids" min="0" max="10" value="<%= form.kids %>" class="<%= errors.kids ? "bad" : "" %>">
+            <button type="button" class="step" data-step="1" aria-label="More kids">+</button>
+          </div>
+        </div>
         <label class="field">Coming with (optional)
           <input type="text" name="plusOne" value="<%= form.plusOne %>" class="<%= errors.plusOne ? "bad" : "" %>">
         </label>

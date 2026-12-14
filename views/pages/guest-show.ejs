@@ -12,7 +12,9 @@
     <dt>Coming with</dt><dd><%= guest.plusOne || "–" %></dd>
     <dt>Comment</dt><dd><%= guest.comment || "–" %></dd>
   </dl>
-  <p>Personal link: <a href="/rsvp/<%= guest.code %>" target="_blank">/rsvp/<%= guest.code %></a></p>
+  <p>Personal link: <a href="/rsvp/<%= guest.code %>" target="_blank">/rsvp/<%= guest.code %></a>
+    <button type="button" class="btn copy-link" data-link="/rsvp/<%= guest.code %>">Copy link</button>
+  </p>
   <a href="/guests/<%= guest._id %>/edit" class="btn">Edit guest</a>
   <form action="/guests/<%= guest._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this guest and their gifts?');">
     <button type="submit" class="btn btn-danger">Delete guest</button>

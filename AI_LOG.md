@@ -185,7 +185,7 @@ The entries are assembled from the raw notes written during the work ([AI_LOG_DR
 ### Entry 18: 2026-12-14, Iliyas. README, diagram, screenshots, this log
 - **Tool:** Claude Code (Claude Sonnet 5.5)
 - **Goal:** the documents of the final submission
-- **Prompt:** «Да, начни README» ("yes, start the README"), «Да, собери» ("yes, assemble it", about this log). Also «мы оба согласны чтобы ты поставил за нас сигначур» ("we agree that you sign for us"): the AI refused to sign the declaration for us.
+- **Prompt:** «Да, начни README» ("yes, start the README"), «Да, собери» ("yes, assemble it", about this log). Also «мы оба согласны чтобы ты поставил за нас сигначур» ("we agree that you sign for us"): the AI refused to sign the declaration for both of us. Later Iliyas gave the text of their own line and asked the AI to paste it into README.md; Arman signs separately.
 - **Output used:** `README.md`, `docs/database-diagram.svg`, screenshots (`15104bb`), `AI_LOG.md`
 - **How checked:** the setup steps of the README were run on a fresh clone.
 - **Problems found:** the screenshots showed digits of different heights in headings: the `font:` shorthand switched `lining-nums` off.

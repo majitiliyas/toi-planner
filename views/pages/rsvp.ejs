@@ -8,7 +8,7 @@
 <% if (passed) { %>
   <section class="rsvp-end">
     <p class="cap kicker" lang="kk">Шақыру</p>
-    <div class="arch arch-small arch-faded" aria-hidden="true"></div>
+    <div class="arch arch-small arch-faded" data-picture-slot aria-hidden="true"></div>
     <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
     <h1><%= guest.toi.title %></h1>
     <p class="muted"><%= formatDate(date) %> · <%= guest.toi.hall %></p>
@@ -51,7 +51,7 @@
   <div class="rsvp">
     <section class="rsvp-card night">
       <p class="cap kicker"><span lang="kk">Шақыру</span> · Invitation</p>
-      <div class="arch" aria-hidden="true"></div>
+      <div class="arch" data-picture-slot aria-hidden="true"></div>
       <p class="greeting" lang="kk">Құрметті <%= guest.name %>!</p>
       <p class="muted">You are warmly invited to</p>
       <h1><%= guest.toi.title %></h1>

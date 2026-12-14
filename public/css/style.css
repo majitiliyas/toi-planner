@@ -22,6 +22,12 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --radius-box: 16px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-float: 0 16px 40px rgba(11, 42, 48, 0.35);
+  --section-space: 72px;
 }
 
 /* ---------- 2. Base ---------- */
@@ -145,7 +151,7 @@ h2 i,
   min-height: 48px;
   padding: 0 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font: 700 0.75rem/1.2 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -378,7 +384,7 @@ h2 i,
   min-height: 44px;
   padding: 0 18px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font: 600 0.8125rem/1.2 var(--sans);
   letter-spacing: 0;
   text-transform: none;
@@ -409,7 +415,7 @@ h2 i,
   gap: 14px;
   margin-bottom: 32px;
   padding: 18px 22px;
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   color: #7a2216;
   background: #fbe4e0;
 }
@@ -744,7 +750,7 @@ h2 i,
 .passed-card {
   margin-top: 40px;
   padding: 28px 24px;
-  border-radius: 24px;
+  border-radius: var(--radius-card);
 }
 
 .passed-card h2 {
@@ -827,7 +833,7 @@ h2 i,
 }
 
 .section {
-  padding-block: 72px;
+  padding-block: var(--section-space);
 }
 
 .section-title {
@@ -992,7 +998,7 @@ h2 i,
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.8125rem;
   text-decoration: none;
@@ -1011,7 +1017,7 @@ h2 i,
   margin-top: 40px;
   padding: 40px 24px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   text-align: center;
 }
 
@@ -1309,13 +1315,13 @@ h2 i,
   z-index: 5;
   transform: translateX(-50%);
   padding: 14px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-weight: 700;
   font-size: 0.875rem;
   white-space: nowrap;
   color: var(--on-night);
   background: var(--night);
-  box-shadow: 0 16px 40px rgba(11, 42, 48, 0.35);
+  box-shadow: var(--shadow-float);
 }
 
 .toast:empty {
@@ -1430,7 +1436,7 @@ h2 i,
 .invite-card {
   margin-top: 40px;
   padding: 28px;
-  border-radius: 24px;
+  border-radius: var(--radius-card);
 }
 
 .invite-link {
@@ -1446,7 +1452,7 @@ h2 i,
   margin-top: 36px;
   padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
 }
 
 .gift-add h2 {
@@ -1479,6 +1485,55 @@ h2 i,
 }
 
 /* ---------- 12. Motion ---------- */
+/* Movement is only for people who did not ask the system to reduce it. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* The invitation and the "thank you" screen appear block by block. */
+  .rsvp-card > *,
+  .rsvp-saved > *,
+  .rsvp-answer {
+    animation: rise 500ms var(--ease-out) backwards;
+  }
+
+  .rsvp-card > :nth-child(2),
+  .rsvp-saved > :nth-child(2) {
+    animation-delay: 60ms;
+  }
+
+  .rsvp-card > :nth-child(3),
+  .rsvp-card > :nth-child(4),
+  .rsvp-saved > :nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .rsvp-card > :nth-child(n + 5),
+  .rsvp-saved > :nth-child(n + 4),
+  .rsvp-answer {
+    animation-delay: 180ms;
+  }
+
+  /* The fields open again softly after "I can't come" and back to "I will come". */
+  .coming-only:not([hidden]) {
+    animation: rise 250ms var(--ease-out);
+  }
+
+  .toast:not(:empty) {
+    animation: fade 200ms ease-out;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

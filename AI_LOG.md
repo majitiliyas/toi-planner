@@ -210,3 +210,13 @@ The entries are assembled from the raw notes written during the work ([AI_LOG_DR
 - **Problems found:** the AI's earlier check used `window.scrollTo`, which works even when the user cannot scroll, so it did not catch the bug. The guest could not reach the answer buttons.
 - **Changes made:** the one line above.
 - **What I learned:**
+
+### Entry 21: 2026-12-16, Iliyas. Full check of the site before submission
+- **Tool:** Claude Code (Claude Sonnet 5.5)
+- **Goal:** after the scroll bug, test the whole site before submission
+- **Prompt:** «запускай qa тестировку и в общем проверку работы всего в нашем сайте» ("run QA testing and a check of everything on our site")
+- **Output used:** three fixes in commit `3c62835`: null bytes removed from the search text in `toi.controller.js`; the guest table on the toi page scrolls inside its own box (`toi-show.ejs`, `.gscroll` in `style.css`); `overflow-wrap: anywhere` so long words wrap.
+- **How checked:** test scripts outside the project on a temporary database: 203 HTTP checks (every page, validation, CRUD, cascade delete, wrong ids, odd search and page values); 714 checks in Chrome (16 pages at 5 screen sizes with a real mouse wheel, clicks through the forms, the RSVP answer and the delete dialogs); the longest allowed values on 7 pages at 4 sizes. After the fixes all passed, with 0 server errors in the log.
+- **Problems found:** `/tois?q=%00` gave a 500 error, because MongoDB does not accept a null byte inside `$regex`; on a tablet (768 px) the guest table was 1025 px wide and the Copy link, edit and delete buttons were cut off; a title or name of 60–100 letters without spaces went out of its card. The AI's own test scripts also had four mistakes (a phone number longer than the schema allows, a wrong date format, ids picked in a way that depended on the seed order), which were found because the test failed and the site was correct.
+- **Changes made:** the three fixes above; checked again at 768 px that the table scrolls and the buttons can be reached.
+- **What I learned:**

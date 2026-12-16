@@ -200,3 +200,13 @@ The entries are assembled from the raw notes written during the work ([AI_LOG_DR
 - **How checked:** by Claude Code on a copy of the repository: the page shows the gift, its guest and toi; an unknown id and `/gifts/abc` give 404; the older checks still pass. On Arman's laptop Claude Code repeated this with `npm start`: the gift name on the guest page opens the gift page; edit and delete from it work in the browser; a gift without value shows "—"; adding a gift with errors and the RSVP page still work.
 - **Problems found:** the review of the project against the rubric showed that the details page was missing.
 - **What I learned:**
+
+### Entry 20: 2026-12-16, Iliyas. The invitation page did not scroll
+- **Tool:** Claude Code (Claude Sonnet 5.5)
+- **Goal:** find out why the invitation page (`/rsvp/<code>`) does not scroll down
+- **Prompt:** «почему инвайт страница не скролится вниз?» ("why does the invitation page not scroll down?"), with a screenshot from Chrome
+- **Output used:** one line in `public/css/style.css`: `body.rsvp` had `overflow: hidden`, which the browser applies to the whole window and so blocks scrolling; changed to `overflow-x: clip`.
+- **How checked:** with a real mouse wheel event in headless Chrome on a temporary database: before the change the scroll position stayed 0, after it became 600 (page height 1516 px).
+- **Problems found:** the AI's earlier check used `window.scrollTo`, which works even when the user cannot scroll, so it did not catch the bug. The guest could not reach the answer buttons.
+- **Changes made:** the one line above.
+- **What I learned:**

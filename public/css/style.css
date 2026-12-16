@@ -48,6 +48,8 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  /* A long word without spaces must not stick out of its card. */
+  overflow-wrap: anywhere;
 }
 
 /* Cormorant has old-style digits, lining digits are easier to read.
@@ -59,6 +61,8 @@ h3 {
 body {
   margin: 0;
   overflow-x: clip;
+  /* A very long word without spaces wraps instead of sticking out of its box. */
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 2. Components ---------- */
@@ -1253,6 +1257,11 @@ body a:not(.btn) {
 }
 .c-wait b {
   color: var(--grey);
+}
+/* On a tablet the table is wider than the screen: it scrolls inside this box. */
+.gscroll {
+  overflow-x: auto;
+  border-radius: 20px;
 }
 .gtab {
   width: 100%;

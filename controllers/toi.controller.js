@@ -10,7 +10,8 @@ class ToiController {
   async getAll(req, res, next) {
     try {
       // String() protects from links like "?q=a&q=b", where Express gives an array.
-      const q = String(req.query.q || "").trim();
+      // A null byte (%00) is not allowed inside a regex, so it is removed.
+      const q = String(req.query.q || "").replace(/\0/g, "").trim();
       const type = String(req.query.type || "");
       const sort = String(req.query.sort || "date_asc");
 

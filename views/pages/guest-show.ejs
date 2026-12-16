@@ -63,7 +63,7 @@
       <% gifts.forEach((gift) => { %>
         <div class="gift own">
           <i class="gi"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></i>
-          <div><b><%= gift.item %></b></div>
+          <div><b><a href="/gifts/<%= gift._id %>"><%= gift.item %></a></b></div>
           <span class="val"><%= gift.value ? formatMoney(gift.value) : "—" %></span>
           <span class="gbtns">
             <a class="ibtn" href="/gifts/<%= gift._id %>/edit" aria-label="Edit <%= gift.item %>"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></a>

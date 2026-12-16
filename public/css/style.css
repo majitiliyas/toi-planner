@@ -2305,3 +2305,10 @@ summary:focus-visible {
     display: none;
   }
 }
+
+/* Bigger tap area for the gift name link. */
+.gift b a {
+  display: inline-block;
+  padding: 12px 0;
+  margin: -12px 0;
+}

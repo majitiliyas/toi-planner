@@ -1,0 +1,35 @@
+<%- include("../partials/header") %>
+
+<div class="main">
+  <p class="crumb2"><a href="/tois">All tois</a> / <a href="/tois/<%= gift.toi._id %>"><%= gift.toi.title %></a> / <a href="/guests/<%= gift.guest._id %>"><%= gift.guest.name %></a> / <%= gift.item %></p>
+
+  <div class="ghead">
+    <div class="rise">
+      <h1><%= gift.item %></h1>
+      <p class="gsub">Gift from <a href="/guests/<%= gift.guest._id %>"><%= gift.guest.name %></a> · added <%= formatDate(gift.createdAt) %></p>
+    </div>
+    <div class="gact">
+      <a class="btn btn-line" href="/gifts/<%= gift._id %>/edit"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>Edit gift</a>
+      <form action="/gifts/<%= gift._id %>?_method=DELETE" method="POST"
+        data-confirm-title="Delete this gift?"
+        data-confirm-text="<%= gift.item %> will be removed. This cannot be undone."
+        data-confirm-button="Delete gift">
+        <button type="submit" class="btn btn-danger"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>Delete gift</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="ggrid">
+    <section class="pcard rise" style="--i:1">
+      <h2>Details</h2>
+      <dl class="facts">
+        <dt>Value</dt><dd><%= gift.value ? formatMoney(gift.value) : "—" %></dd>
+        <dt>Guest</dt><dd><%= gift.guest.name %></dd>
+        <dt>Toi</dt><dd><%= gift.toi.title %></dd>
+        <dt>Last change</dt><dd><%= formatDate(gift.updatedAt) %></dd>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<%- include("../partials/footer") %>

@@ -191,3 +191,12 @@ The entries are assembled from the raw notes written during the work ([AI_LOG_DR
 - **Problems found:** the screenshots showed digits of different heights in headings: the `font:` shorthand switched `lining-nums` off.
 - **Changes made:** `font-variant-numeric: lining-nums` for all elements.
 - **What I learned:**
+
+### Entry 19: 2026-12-16, Arman. Gift details page
+- **Tool:** Claude Code: the code was written in Iliyas's chat and entered on Arman's laptop
+- **Goal:** Gift had create, list, edit and delete, but no details page; the assignment asks for full CRUD
+- **Prompt (Iliyas):** «сделай часть Армана… помоги ему… закончи проект» ("do Arman's part, help him, finish the project")
+- **Output used:** `show` in `gift.controller.js`, one route, `gift-show.ejs`, a link on the guest page. The code was written by Claude in Iliyas's chat; Claude Code on Arman's laptop applied it and Arman had it committed.
+- **How checked:** by Claude Code on a copy of the repository: the page shows the gift, its guest and toi; an unknown id and `/gifts/abc` give 404; the older checks still pass. On Arman's laptop Claude Code repeated this with `npm start`: the gift name on the guest page opens the gift page; edit and delete from it work in the browser; a gift without value shows "—"; adding a gift with errors and the RSVP page still work.
+- **Problems found:** the review of the project against the rubric showed that the details page was missing.
+- **What I learned:**

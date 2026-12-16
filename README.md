@@ -84,6 +84,7 @@ seed.js             sample data
 | GET, PUT | `/guests/:id/edit`, `/guests/:id` | edit and update |
 | DELETE | `/guests/:id` | delete the guest and their gifts |
 | POST | `/gifts` | add a gift |
+| GET | `/gifts/:id` | gift details with its guest and toi |
 | GET, PUT, DELETE | `/gifts/:id/edit`, `/gifts/:id` | edit, update, delete |
 | GET, PUT | `/rsvp/:code` | invitation page and answer of the guest |
 
@@ -100,7 +101,7 @@ HTML forms send only GET and POST, so PUT and DELETE go through `method-override
 | Iliyas Yelubay | Arman Ospanov |
 |---|---|
 | Project setup, database connection, error handling | Gift model and gift pages |
-| Toi model and its create, view, edit, delete | RSVP page with the personal link |
+| Toi model and its create, view, edit, delete | Gift details page, RSVP page with the personal link |
 | Search, filter, sort, pagination | "Copy link" and "-/+" buttons |
 | Guest model and guest pages, guest counters | |
 | Seed data, project plan, database diagram | |

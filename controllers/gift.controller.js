@@ -36,6 +36,19 @@ class GiftController {
     }
   }
 
+  async show(req, res, next) {
+    try {
+      // populate() replaces the two ids with the guest and toi documents.
+      const gift = await Gift.findById(req.params.id).populate("guest").populate("toi");
+      if (!gift) {
+        return next();
+      }
+      res.render("pages/gift-show", { title: gift.item, gift: gift });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async editForm(req, res, next) {
     try {
       const gift = await Gift.findById(req.params.id).populate("guest");

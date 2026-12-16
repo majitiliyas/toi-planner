@@ -148,4 +148,4 @@ We confirm that both of us understand all the code of this project and can expla
 | Name | Signature | Date |
 |---|---|---|
 | Iliyas Yelubay | Iliyas Yelubay | 14.12.2026 |
-| Arman Ospanov | | |
+| Arman Ospanov | Arman Ospanov | 16.12.2026 |
